@@ -1,288 +1,969 @@
-import React from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import Hero from '../components/Hero';
+import { Skills3DScene } from '../components/Scene';
+import TechIcon from '../components/TechIcons';
 import {
+  CodeIcon,
+  ServerIcon,
+  CloudIcon,
+  DatabaseIcon,
+  CpuIcon,
+  TerminalIcon,
+  AwardIcon,
+  GraduationIcon,
+  BriefcaseIcon,
   GithubIcon,
   LinkedinIcon,
   MailIcon,
+  WhatsAppIcon,
   ExternalLinkIcon,
-  CodeIcon,
-  ServerIcon,
-  ShieldIcon,
-  WrenchIcon,
-  AwardIcon,
-  GraduationIcon
+  FileTextIcon,
+  SparklesIcon,
+  TrophyIcon,
+  MapPinIcon,
+  CheckCircleIcon
 } from '../components/Icons';
 
-const categoryIcons = {
-  Frontend: <CodeIcon size={20} color="var(--accent)" />,
-  Backend: <ServerIcon size={20} color="var(--accent)" />,
-  Cybersecurity: <ShieldIcon size={20} color="var(--accent)" />,
-  Tools: <WrenchIcon size={20} color="var(--accent)" />
+const skillCategoryIcons = {
+  "Frontend": <CodeIcon size={22} color="var(--accent)" />,
+  "Backend": <ServerIcon size={22} color="var(--accent)" />,
+  "Database": <DatabaseIcon size={22} color="var(--accent)" />,
+  "Languages": <TerminalIcon size={22} color="var(--accent)" />,
+  "Tools": <CpuIcon size={22} color="var(--accent)" />
 };
+
+const sectionAnimation = {
+  initial: { opacity: 0, y: 35 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+};
+
+const cardAnimation = (index) => ({
+  initial: { opacity: 0, y: 25 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" },
+  transition: { duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }
+});
 
 const Home = ({ data }) => {
   if (!data) return null;
 
   const {
     name,
+    badge,
     title,
-    valueProposition,
+    tagline,
     about,
     skills,
     projects,
+    internships,
     certifications,
+    achievements,
+    education,
     contact
   } = data;
 
+  // Rotating Projects Showcase State
+  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+  const [isRotatorPaused, setIsRotatorPaused] = useState(false);
+  const [activeModalProject, setActiveModalProject] = useState(null);
+
+  const totalProjects = projects ? projects.length : 0;
+
+  // Auto-rotate effect (2 seconds)
+  useEffect(() => {
+    if (isRotatorPaused || activeModalProject || totalProjects <= 1) return;
+    const interval = setInterval(() => {
+      setActiveProjectIdx((prev) => (prev + 1) % totalProjects);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isRotatorPaused, activeModalProject, totalProjects]);
+
+  const prevProject = () => {
+    if (totalProjects <= 1) return;
+    setActiveProjectIdx((prev) => (prev - 1 + totalProjects) % totalProjects);
+  };
+
+  const nextProject = () => {
+    if (totalProjects <= 1) return;
+    setActiveProjectIdx((prev) => (prev + 1) % totalProjects);
+  };
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveModalProject(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Contact Form State
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formStatus, setFormStatus] = useState({ type: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setFormStatus({ type: '', message: '' });
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const response = await fetch(`${apiUrl}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: `[Subject: ${formData.subject || 'Portfolio Inquiry'}]\n\n${formData.message}`
+        })
+      });
+
+      if (response.ok) {
+        const senderName = formData.name && formData.name.trim() ? formData.name.trim() : '';
+        setFormStatus({
+          type: 'success',
+          message: `✓ Thank you for reaching out${senderName ? ', ' + senderName : ''}! I will connect with you soon.`
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        const errJson = await response.json().catch(() => ({}));
+        throw new Error(errJson.message || 'Server returned non-200 status');
+      }
+    } catch {
+      setFormStatus({
+        type: 'error',
+        message: '⚠ Unable to send message right now. Please email directly at sominenivenkatarajesh@gmail.com'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div>
-      {/* ── 1. HERO SECTION ───────────────────────────────── */}
+      {/* ── 1. HERO SECTION ──────────────────────────────────────────────── */}
       <Hero
         name={name}
-        title={title || "MERN Stack Developer | Cybersecurity Enthusiast"}
-        valueProposition={valueProposition}
+        badge={badge}
+        title={title}
+        tagline={tagline}
+        profileImage={about?.profileImage || "/profile.jpg"}
         resumeUrl="/resume.pdf"
-        githubUrl={contact?.github || "https://github.com/sominenivenkatarajesh"}
+        contactUrl="#contact"
+        projectsUrl="/projects"
       />
 
-      {/* ── 2. ABOUT SECTION ──────────────────────────────── */}
+      <div className="section-divider" />
+
+      {/* ── 2. ABOUT SECTION ─────────────────────────────────────────────── */}
       <section id="about" className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-label">01. Overview</span>
+          <motion.div className="section-header" {...sectionAnimation}>
             <h2>About Me</h2>
-          </div>
-
-          <div
-            className="card"
-            style={{
-              maxWidth: '860px',
-              padding: '32px 36px',
-            }}
-          >
-            <p style={{ fontSize: '1.05rem', lineHeight: '1.8', color: 'var(--text-primary)', marginBottom: '16px' }}>
-              {about?.bio || "I am a MERN Stack Developer and Cybersecurity Enthusiast focused on building fast, scalable, and secure web applications. With hands-on expertise in modern React architectures, Node.js backend systems, and database design, I translate complex requirements into robust, high-performance software."}
+            <p className="section-desc">
+              4th-year Computer Science & Engineering student specializing in full-stack web applications, Python, Java, and cloud platforms.
             </p>
-            <p style={{ fontSize: '1rem', lineHeight: '1.75', color: 'var(--text-secondary)', margin: 0 }}>
-              I prioritize defensive programming, secure authentication, and optimized system performance in every project I architect—ensuring software is both resilient to threats and efficient at scale.
-            </p>
-          </div>
-        </div>
-      </section>
+          </motion.div>
 
-      {/* ── 3. SKILLS SECTION ─────────────────────────────── */}
-      <section id="skills" className="section" style={{ backgroundColor: 'rgba(17, 24, 39, 0.4)' }}>
-        <div className="container">
-          <div className="section-header">
-            <span className="section-label">02. Capabilities</span>
-            <h2>Technical Skills</h2>
-          </div>
-
-          <div className="skills-grid">
-            {skills && skills.map((group) => (
-              <div key={group.category} className="card">
-                <div className="skill-category-title">
-                  {categoryIcons[group.category] || <CodeIcon size={20} color="var(--accent)" />}
-                  <span>{group.category}</span>
-                </div>
-                <div className="skill-tags">
-                  {group.items.map((item) => (
-                    <span key={item} className="skill-tag">
-                      {item}
-                    </span>
-                  ))}
+          <div className="about-grid">
+            {/* Left: Cyber HUD Visual & Quick Facts */}
+            <motion.div className="about-hud-panel" {...cardAnimation(0)}>
+              {/* Radar Scanner Visual HUD */}
+              <div className="hud-radar-scanner">
+                <div style={{ textAlign: 'center', zIndex: 1 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)', letterSpacing: '0.12em', marginBottom: '4px' }}>
+                    DEVELOPER_METRICS // STATUS
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-pure)' }}>
+                    FULL-STACK DEV
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    REACT • NODE • PYTHON • JAVA
+                  </div>
                 </div>
               </div>
-            ))}
+
+              {/* Quick Facts Grid */}
+              <div className="quick-facts-grid">
+                {about?.quickFacts?.map((fact, i) => (
+                  <div key={i} className="quick-fact-item">
+                    <div className="quick-fact-label">{fact.label}</div>
+                    <div className="quick-fact-value">{fact.value}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Right: Personal Bio, What Drives Me & Resume Download */}
+            <motion.div
+              className="cyber-card"
+              style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+              {...cardAnimation(1)}
+            >
+              <div>
+                <h3 style={{ marginBottom: '8px', color: 'var(--text-pure)', fontSize: '1.2rem' }}>
+                  Building Responsive Web Applications & Scalable Software
+                </h3>
+                <p style={{ marginBottom: '10px', fontSize: '0.94rem', lineHeight: '1.6' }}>
+                  {about?.bio || "I am a 4th-year Computer Science student and an aspiring Full-Stack Web Developer undergoing professional industry training."}
+                </p>
+                <p style={{ marginBottom: '14px', fontSize: '0.9rem', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
+                  {about?.focus || "Currently focused on full-stack web development with React, Node.js, Express, and MongoDB, alongside object-oriented programming in Java, Python scripting, and deploying applications on AWS EC2."}
+                </p>
+
+                {/* Core Pillars */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: 'var(--text-primary)' }}>
+                    <CheckCircleIcon size={15} color="var(--accent)" />
+                    <span>MERN Stack Web Applications (React.js, Node.js, Express, MongoDB)</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: 'var(--text-primary)' }}>
+                    <CheckCircleIcon size={15} color="var(--accent)" />
+                    <span>Object-Oriented Programming with Java & Python Scripting</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: 'var(--text-primary)' }}>
+                    <CheckCircleIcon size={15} color="var(--accent)" />
+                    <span>Cloud Deployment with AWS EC2 & Salesforce Platform Workflows</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="Somineni_Venkata_Rajesh_Resume.pdf"
+                  className="btn-outline"
+                  style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                >
+                  <FileTextIcon size={16} />
+                  Download Resume PDF
+                </a>
+
+                {contact?.github && (
+                  <a href={contact.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                    <GithubIcon size={16} />
+                    GitHub
+                  </a>
+                )}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── 4. PROJECTS SECTION ───────────────────────────── */}
+      <div className="section-divider" />
+
+      {/* ── 3. SKILLS SECTION ────────────────────────────────────────────── */}
+      <section id="skills" className="section">
+        <div className="container">
+          <motion.div className="section-header" {...sectionAnimation}>
+            <h2>Technical Skills</h2>
+            <p className="section-desc">
+              Interactive 3D Technology Sphere & Architecture Constellation — Hover over any node to inspect skill details.
+            </p>
+          </motion.div>
+
+          {/* Centered 3D Motion Skills Constellation */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Suspense fallback={<div className="skills-3d-loading">Engaging 3D Systems...</div>}>
+              <Skills3DScene />
+            </Suspense>
+          </motion.div>
+
+          {/* View More Skills CTA Button */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            style={{ marginTop: '16px', display: 'flex', justifyContent: 'center' }}
+          >
+            <Link
+              to="/skills"
+              className="btn-primary"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 24px',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                letterSpacing: '0.04em'
+              }}
+            >
+              <SparklesIcon size={15} />
+              <span>Explore Complete Skills Matrix (Frontend, Backend, Database, Languages, Tools)</span>
+              <ExternalLinkIcon size={14} />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* ── 4. PROJECTS SECTION ──────────────────────────────────────────── */}
       <section id="projects" className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-label">03. Portfolio</span>
+          <motion.div className="section-header" {...sectionAnimation}>
             <h2>Featured Projects</h2>
-          </div>
+            <p className="section-desc">
+              Interactive rotating showcase of full-stack web applications, Python automation tools, and cloud deployments.
+            </p>
+          </motion.div>
 
-          <div className="projects-grid">
-            {projects && projects.map((project) => (
-              <div key={project.id || project.title} className="project-card">
-                <div className="project-header">
-                  <div>
-                    <h3 className="project-title">{project.title}</h3>
-                    {project.subtitle && (
-                      <div className="project-subtitle">{project.subtitle}</div>
-                    )}
+          {/* Rotating Projects Showcase Stage */}
+          <div
+            className="projects-rotator-container"
+            onMouseEnter={() => setIsRotatorPaused(true)}
+            onMouseLeave={() => setIsRotatorPaused(false)}
+          >
+            <div className="projects-rotator-stage">
+              {projects && projects.map((project, idx) => {
+                const total = projects.length;
+                let offset = (idx - activeProjectIdx + total) % total;
+                let positionClass = 'hidden-card';
+                if (offset === 0) positionClass = 'active';
+                else if (offset === 1 || (total === 2 && offset === 1)) positionClass = 'next-peek';
+                else if (offset === total - 1) positionClass = 'prev-peek';
+
+                const isDeployed = project.live && project.live !== "#" && !project.live.includes("github.com");
+
+                return (
+                  <div
+                    key={project.id || idx}
+                    className={`rotating-card-item ${positionClass}`}
+                    onClick={() => {
+                      if (offset === 0) {
+                        setActiveModalProject(project);
+                      } else if (offset === 1) {
+                        nextProject();
+                      } else if (offset === total - 1) {
+                        prevProject();
+                      } else {
+                        setActiveProjectIdx(idx);
+                      }
+                    }}
+                  >
+                    {/* Top Row: Date & Live Status Indicator */}
+                    <div className="rotating-card-meta">
+                      <span className="project-date-badge">🗓 {project.date || "2025"}</span>
+                      {isDeployed && (
+                        <span className="project-live-indicator">
+                          <span className="live-pulse-dot" /> LIVE ONLINE
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Project Title */}
+                    <h3 className="rotating-card-title">{project.title}</h3>
+
+                    {/* Technology Used (Name + Icon) visible on normal card */}
+                    <div className="project-tech-tags" style={{ marginTop: '10px', marginBottom: '12px', gap: '6px' }}>
+                      {project.tech?.map((t, i) => (
+                        <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <TechIcon name={t} size={14} />
+                          <span>{t}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Hint to Click for Full Details */}
+                    <div className="rotating-card-hint">
+                      <span>⚡ Click card to open full details & architecture</span>
+                    </div>
+
+                    {/* Action Links: Icon-Only for GitHub Repo & Live Demo */}
+                    <div className="rotating-card-actions" onClick={(e) => e.stopPropagation()}>
+                      {project.github && project.github !== "#" && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-icon-btn"
+                          title="View GitHub Repository"
+                          aria-label="GitHub Repository"
+                        >
+                          <GithubIcon size={18} />
+                        </a>
+                      )}
+
+                      {isDeployed && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-icon-btn primary"
+                          title="Launch Live Demo"
+                          aria-label="Live Demo"
+                        >
+                          <ExternalLinkIcon size={18} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Rotator Navigation & Indicators */}
+            <div className="rotator-controls-bar">
+              <div className="rotator-nav-group">
+                <button
+                  type="button"
+                  className="rotator-nav-btn"
+                  onClick={prevProject}
+                  aria-label="Previous project"
+                >
+                  ‹
+                </button>
+
+                <div className="rotator-dots-list">
+                  {projects && projects.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`rotator-dot-pill ${i === activeProjectIdx ? 'active' : ''}`}
+                      onClick={() => setActiveProjectIdx(i)}
+                      aria-label={`Jump to project ${i + 1}`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="rotator-nav-btn"
+                  onClick={nextProject}
+                  aria-label="Next project"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+
+            {/* "View More" CTA Redirect Button to /projects */}
+            <div style={{ marginTop: '36px', display: 'flex', justifyContent: 'center' }}>
+              <Link
+                to="/projects"
+                className="btn-primary"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '14px 32px',
+                  fontSize: '0.94rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em'
+                }}
+              >
+                <SparklesIcon size={16} />
+                <span>View More Projects & Repositories</span>
+                <ExternalLinkIcon size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Full Project Detail Modal */}
+      <AnimatePresence>
+        {activeModalProject && (
+          <div className="project-modal-backdrop" onClick={() => setActiveModalProject(null)}>
+            <motion.div
+              className="project-modal-content"
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="project-modal-header">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <span className="project-cat-badge" style={{ margin: 0 }}>
+                      {activeModalProject.category || "FULL-STACK"}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)' }}>
+                      🗓 {activeModalProject.date}
+                    </span>
+                  </div>
+                  <h2 className="project-modal-title">{activeModalProject.title}</h2>
+                  {activeModalProject.subtitle && (
+                    <div className="project-card-sub" style={{ marginTop: '4px' }}>
+                      {activeModalProject.subtitle}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  className="project-modal-close"
+                  onClick={() => setActiveModalProject(null)}
+                  aria-label="Close modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="project-modal-body">
+                {activeModalProject.impact && (
+                  <div className="project-modal-impact">
+                    <span style={{ color: 'var(--accent-bright)', fontWeight: 700 }}>⚡ KEY IMPACT & HIGHLIGHTS:</span>
+                    <p style={{ marginTop: '4px', color: 'var(--text-pure)' }}>{activeModalProject.impact}</p>
+                  </div>
+                )}
+
+                {/* 2 to 3 Bullet Points */}
+                {activeModalProject.highlights && activeModalProject.highlights.length > 0 && (
+                  <div style={{ marginBottom: '16px' }}>
+                    <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
+                      KEY FEATURES & HIGHLIGHTS
+                    </h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {activeModalProject.highlights.map((point, i) => (
+                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
+                          <span style={{ color: 'var(--accent-bright)', marginTop: '2px', flexShrink: 0 }}>⚡</span>
+                          <span>{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ marginBottom: '16px' }}>
+                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                    PROJECT OVERVIEW & ARCHITECTURE
+                  </h4>
+                  <p style={{ color: 'var(--text-secondary)', lineHeight: '1.7', fontSize: '0.96rem' }}>
+                    {activeModalProject.description}
+                  </p>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
+                    TECHNOLOGY STACK
+                  </h4>
+                  <div className="project-tech-tags" style={{ gap: '8px' }}>
+                    {activeModalProject.tech?.map((t, i) => (
+                      <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 12px', fontSize: '0.82rem' }}>
+                        <TechIcon name={t} size={16} />
+                        <span>{t}</span>
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                <p className="project-impact">
-                  {project.impact || project.description}
-                </p>
-
-                <div className="skill-tags" style={{ margin: '4px 0 8px' }}>
-                  {project.tech && project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="skill-tag"
-                      style={{ fontSize: '0.8rem', padding: '4px 10px' }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="project-actions">
-                  {project.live && project.live !== "#" && (
+                {/* Modal Action Buttons: Icon-Only (Live Demo only if deployed) */}
+                <div style={{ display: 'flex', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                  {activeModalProject.live && activeModalProject.live !== "#" && !activeModalProject.live.includes("github.com") && (
                     <a
-                      href={project.live}
+                      href={activeModalProject.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary btn-sm"
+                      className="project-icon-btn primary"
+                      style={{ height: '48px', fontSize: '1.25rem' }}
+                      title="Launch Live Demo"
+                      aria-label="Launch Live Demo"
                     >
-                      Live Demo
-                      <ExternalLinkIcon size={14} color="#0a0e1a" />
+                      <ExternalLinkIcon size={22} />
                     </a>
                   )}
 
-                  {project.github && project.github !== "#" && (
+                  {activeModalProject.github && activeModalProject.github !== "#" && (
                     <a
-                      href={project.github}
+                      href={activeModalProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-outline btn-sm"
+                      className="project-icon-btn"
+                      style={{ height: '48px', fontSize: '1.25rem' }}
+                      title="View GitHub Repository"
+                      aria-label="View GitHub Repository"
                     >
-                      <GithubIcon size={15} color="var(--accent)" />
-                      GitHub Repo
+                      <GithubIcon size={22} />
                     </a>
                   )}
                 </div>
               </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <div className="section-divider" />
+
+      {/* ── 5. INTERNSHIPS & TRAINING SECTION ───────────────────────────── */}
+      <section id="internships" className="section">
+        <div className="container">
+          <motion.div className="section-header" {...sectionAnimation}>
+            <h2>Training & Internships</h2>
+            <p className="section-desc">
+              Structured hands-on industry training in full-stack web development, AWS cloud basics, and software programming.
+            </p>
+          </motion.div>
+
+          <div className="internships-grid">
+            {internships && internships.map((entry, idx) => (
+              <motion.div
+                key={entry.id || idx}
+                className="internship-card"
+                {...cardAnimation(idx)}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                    <span className="project-cat-badge" style={{ margin: 0 }}>
+                      TRAINING [0{idx + 1}]
+                    </span>
+                    <BriefcaseIcon size={18} color="var(--accent)" />
+                  </div>
+
+                  <h3 className="internship-role">{entry.role}</h3>
+                  <div className="internship-company">{entry.company}</div>
+
+                  <div className="internship-period">
+                    <span>🗓 {entry.period}</span>
+                    {entry.location && <span>• 📍 {entry.location}</span>}
+                  </div>
+
+                  <p className="internship-desc">
+                    {entry.description}
+                  </p>
+                </div>
+
+                {entry.tech && (
+                  <div className="project-tech-tags" style={{ marginTop: 'auto', marginBottom: 0, paddingTop: '14px', borderTop: '1px solid var(--border)' }}>
+                    {entry.tech.map((t, i) => (
+                      <span key={i} className="tech-tag">{t}</span>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 5. CERTIFICATIONS SECTION ─────────────────────── */}
-      <section id="certifications" className="section" style={{ backgroundColor: 'rgba(17, 24, 39, 0.4)' }}>
+      <div className="section-divider" />
+
+      {/* ── 6. CERTIFICATIONS SECTION ────────────────────────────────────── */}
+      <section id="certifications" className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-label">04. Credentials</span>
-            <h2>Certifications & Education</h2>
-          </div>
+          <motion.div className="section-header" {...sectionAnimation}>
+            <h2>Certifications</h2>
+            <p className="section-desc">
+              Verified certifications and training completions in Full-Stack Development, Generative AI, and Salesforce.
+            </p>
+          </motion.div>
 
           <div className="certifications-grid">
             {certifications && certifications.map((cert, idx) => (
-              <div key={idx} className="cert-card">
+              <motion.div
+                key={cert.id || idx}
+                className="cert-card"
+                {...cardAnimation(idx)}
+              >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    {cert.type === 'Degree' ? (
-                      <GraduationIcon size={20} color="var(--accent)" />
-                    ) : (
-                      <AwardIcon size={20} color="var(--accent)" />
-                    )}
-                    <span
-                      style={{
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        color: 'var(--accent)'
-                      }}
-                    >
-                      {cert.type || 'Certification'}
-                    </span>
+                  <div className="cert-header">
+                    <div className="cert-icon-box">
+                      <AwardIcon size={24} />
+                    </div>
+                    <div>
+                      <h3 className="cert-title">{cert.title || cert.name}</h3>
+                      <div className="cert-issuer">🏢 {cert.issuer}</div>
+                    </div>
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', marginBottom: '8px' }}>
-                    {cert.title || cert.name}
-                  </h3>
-
                   {cert.description && (
-                    <p style={{ fontSize: '0.9rem', lineHeight: '1.6', color: 'var(--text-secondary)', marginBottom: '12px' }}>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '12px', lineHeight: '1.6' }}>
                       {cert.description}
                     </p>
                   )}
                 </div>
 
-                <div className="cert-meta">
-                  <span>🏢 {cert.issuer}</span>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
-                    🗓 {cert.date}
-                  </span>
+                <div className="cert-footer">
+                  <span className="cert-date">🗓 {cert.date}</span>
+                  {cert.credentialUrl && cert.credentialUrl !== "#" ? (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-link"
+                    >
+                      View Credential
+                      <ExternalLinkIcon size={13} color="var(--accent)" />
+                    </a>
+                  ) : (
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      VERIFIED // VALID
+                    </span>
+                  )}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 6. CONTACT SECTION ────────────────────────────── */}
+      <div className="section-divider" />
+
+      {/* ── 7. ACHIEVEMENTS SECTION ──────────────────────────────────────── */}
+      <section id="achievements" className="section">
+        <div className="container">
+          <motion.div className="section-header" {...sectionAnimation}>
+            <h2>Key Achievements</h2>
+            <p className="section-desc">
+              Hackathon participations, problem-solving challenge milestones, and academic distinction.
+            </p>
+          </motion.div>
+
+          <div className="achievements-grid">
+            {achievements && achievements.map((ach, idx) => (
+              <motion.div
+                key={ach.id || idx}
+                className="achievement-card"
+                {...cardAnimation(idx)}
+              >
+                {/* Highlight Stat */}
+                {ach.statHighlight && (
+                  <div className="achievement-stat">
+                    {ach.statHighlight}
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                  <TrophyIcon size={18} color="var(--accent)" />
+                  <h3 className="achievement-title">{ach.title}</h3>
+                </div>
+
+                <div className="achievement-context">
+                  {ach.context} • 🗓 {ach.date}
+                </div>
+
+                <p className="achievement-desc">
+                  {ach.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* ── 8. EDUCATION SECTION ─────────────────────────────────────────── */}
+      <section id="education" className="section">
+        <div className="container">
+          <motion.div className="section-header text-center" {...sectionAnimation}>
+            <h2>Education</h2>
+            <p className="section-desc">
+              Chronological academic history and computer science engineering qualifications.
+            </p>
+          </motion.div>
+
+          <div className="education-timeline">
+            {education && education.map((edu, idx) => (
+              <motion.div
+                key={edu.id || idx}
+                className="timeline-item"
+                {...cardAnimation(idx)}
+              >
+                {/* Red Glowing Node Dot */}
+                <div className="timeline-dot" />
+
+                <div className="timeline-card">
+                  <div className="timeline-header">
+                    <div>
+                      <h3 className="timeline-degree">{edu.degree}</h3>
+                      <div className="timeline-institution">🏛 {edu.institution}</div>
+                    </div>
+                    {edu.grade && (
+                      <span className="timeline-grade">{edu.grade}</span>
+                    )}
+                  </div>
+
+                  <div className="timeline-meta">
+                    <span>🗓 {edu.period}</span>
+                    {edu.location && <span> • 📍 {edu.location}</span>}
+                  </div>
+
+                  {edu.details && (
+                    <p className="timeline-details">{edu.details}</p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      {/* ── 9. CONTACT SECTION ───────────────────────────────────────────── */}
       <section id="contact" className="section">
         <div className="container">
-          <div className="contact-container">
-            <div className="section-header" style={{ marginBottom: '16px' }}>
-              <span className="section-label">05. Connect</span>
-              <h2 style={{ marginBottom: '16px' }}>Get In Touch</h2>
-              <p style={{ maxWidth: '520px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-                Interested in collaborating or discussing full-stack engineering and security? Feel free to connect.
+          <motion.div className="section-header" {...sectionAnimation}>
+            <h2>Connect With Me</h2>
+            <p className="section-desc">
+              Actively seeking entry-level software engineer roles, graduate trainee positions, and full-stack internships. Let's connect.
+            </p>
+          </motion.div>
+
+          <div className="contact-grid">
+            {/* Left Column: Direct Info & Social Hub - Icons Only */}
+            <motion.div className="contact-info-panel" {...cardAnimation(0)}>
+              <h3 style={{ marginBottom: '8px' }}>Direct Communication</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '14px' }}>
+                Feel free to reach out directly for job openings, internship opportunities, or technical discussions.
               </p>
-            </div>
 
-            <div className="contact-icons">
-              {contact?.email && (
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="contact-icon-btn"
-                  title="Send Email"
-                  aria-label="Email"
-                >
-                  <MailIcon size={22} color="currentColor" />
-                </a>
+              {/* Icon-Only Channels: LinkedIn, GitHub, WhatsApp, Email */}
+              <div className="contact-social-icons">
+                {contact?.linkedin && (
+                  <a
+                    href={contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-icon-btn linkedin"
+                    title="LinkedIn Network"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedinIcon size={22} />
+                  </a>
+                )}
+
+                {contact?.github && (
+                  <a
+                    href={contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-icon-btn"
+                    title="GitHub Profile"
+                    aria-label="GitHub"
+                  >
+                    <GithubIcon size={22} />
+                  </a>
+                )}
+
+                {contact?.whatsapp && (
+                  <a
+                    href={contact.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-icon-btn whatsapp"
+                    title="WhatsApp Direct"
+                    aria-label="WhatsApp"
+                  >
+                    <WhatsAppIcon size={22} />
+                  </a>
+                )}
+
+                {contact?.email && (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="contact-icon-btn"
+                    title="Email Direct"
+                    aria-label="Email"
+                  >
+                    <MailIcon size={22} />
+                  </a>
+                )}
+              </div>
+
+              {contact?.location && (
+                <div style={{ marginTop: '16px', display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-secondary)', background: 'var(--bg-surface)', border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 'var(--radius-sm)' }}>
+                  <MapPinIcon size={16} color="var(--accent)" />
+                  <span>{contact.location} (Open to Relocation)</span>
+                </div>
               )}
+            </motion.div>
 
-              {contact?.github && (
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-icon-btn"
-                  title="GitHub Profile"
-                  aria-label="GitHub"
+            {/* Right Column: Interactive Cyberpunk Contact Form */}
+            <motion.div className="contact-form-panel" {...cardAnimation(1)}>
+              <h3 style={{ marginBottom: '16px' }}>Send Direct Message</h3>
+
+              <form onSubmit={handleContactSubmit}>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="name">Your Name / Organization</label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    className="form-input"
+                    placeholder="E.g. Recruiter or Hiring Manager"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="email">Email Address</label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    className="form-input"
+                    placeholder="name@company.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="subject">Subject / Opportunity</label>
+                  <input
+                    id="subject"
+                    type="text"
+                    className="form-input"
+                    placeholder="Entry-Level Role / Internship / Technical Inquiry"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="message">Message</label>
+                  <textarea
+                    id="message"
+                    rows="5"
+                    required
+                    className="form-textarea"
+                    placeholder="Type your message here..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn-primary"
+                  style={{ width: '100%' }}
                 >
-                  <GithubIcon size={22} color="currentColor" />
-                </a>
-              )}
+                  <SparklesIcon size={16} />
+                  {isSubmitting ? 'SENDING MESSAGE...' : 'SEND MESSAGE →'}
+                </button>
 
-              {contact?.linkedin && (
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-icon-btn"
-                  title="LinkedIn Profile"
-                  aria-label="LinkedIn"
-                >
-                  <LinkedinIcon size={22} color="currentColor" />
-                </a>
-              )}
-            </div>
-
-            <div style={{ marginTop: '12px' }}>
-              <a
-                href={`mailto:${contact?.email || 'venkatrajeshnaidu@gmail.com'}`}
-                style={{
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.95rem',
-                  letterSpacing: '0.02em',
-                  fontFamily: 'monospace'
-                }}
-              >
-                {contact?.email || 'venkatrajeshnaidu@gmail.com'}
-              </a>
-            </div>
+                {formStatus.message && (
+                  <div className={`form-status-msg ${formStatus.type}`}>
+                    {formStatus.message}
+                  </div>
+                )}
+              </form>
+            </motion.div>
           </div>
         </div>
       </section>

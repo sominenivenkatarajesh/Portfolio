@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PageHeader, PageContainer } from '../components/Shared';
+import { GithubIcon, LinkedinIcon, MailIcon, WhatsAppIcon, MapPinIcon } from '../components/Icons';
 
 const Contact = ({ data, standalone = true }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -17,22 +18,24 @@ const Contact = ({ data, standalone = true }) => {
         body: JSON.stringify(formData)
       });
       if (res.ok) {
-        setStatus('✓ Message sent! I will get back to you soon.');
+        const senderName = formData.name && formData.name.trim() ? formData.name.trim() : '';
+        setStatus(`✓ Thank you for reaching out${senderName ? ', ' + senderName : ''}! I will connect with you soon.`);
         setFormData({ name: '', email: '', message: '' });
       } else {
-        setStatus('Failed to send. Please try again.');
+        const errJson = await res.json().catch(() => ({}));
+        setStatus(errJson.message || 'Failed to send. Please try again.');
       }
     } catch {
-      setStatus('An error occurred. Please email directly.');
+      setStatus('An error occurred. Please email directly to sominenivenkatarajesh@gmail.com.');
     }
   };
 
   const inputStyle = {
     width: '100%',
-    background: 'rgba(17, 34, 64, 0.8)',
-    border: '1px solid rgba(100, 255, 218, 0.15)',
+    background: '#0d0d0d',
+    border: '1px solid var(--border)',
     borderRadius: '4px',
-    padding: '14px 16px',
+    padding: '12px 14px',
     color: 'var(--text-main)',
     fontSize: '0.9rem',
     fontFamily: "'Inter', sans-serif",
@@ -44,42 +47,68 @@ const Contact = ({ data, standalone = true }) => {
 
   const form = (
     <div className="grid-responsive" style={{ marginTop: '1rem' }}>
-      {/* Left — info */}
+      {/* Left — info & icon-only channels */}
       <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-        <p style={{ color: 'var(--text-dim)', lineHeight: '1.8', marginBottom: '2.5rem', fontSize: '1rem' }}>
-          I'm currently looking for new opportunities. Whether you have a question or just want to say hi, my inbox is always open!
+        <p style={{ color: 'var(--text-secondary)', lineHeight: '1.7', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+          I am actively seeking entry-level software engineer roles, graduate trainee positions, and full-stack internships. Reach out via the channels below or send a direct message.
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+
+        {/* Icon-Only Social Links */}
+        <div className="contact-social-icons" style={{ marginBottom: '1.5rem' }}>
+          {contact?.linkedin && (
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-icon-btn linkedin"
+              title="LinkedIn Profile"
+              aria-label="LinkedIn"
+            >
+              <LinkedinIcon size={22} />
+            </a>
+          )}
+          {contact?.github && (
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-icon-btn"
+              title="GitHub Profile"
+              aria-label="GitHub"
+            >
+              <GithubIcon size={22} />
+            </a>
+          )}
+          {contact?.whatsapp && (
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-icon-btn whatsapp"
+              title="WhatsApp Chat"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon size={22} />
+            </a>
+          )}
           {contact?.email && (
-            <a href={`mailto:${contact.email}`} style={{ display: 'flex', gap: '1rem', alignItems: 'center', textDecoration: 'none', color: 'var(--text-dim)', transition: 'color 0.3s' }}
-              onMouseOver={e => e.currentTarget.style.color = 'var(--primary)'}
-              onMouseOut={e => e.currentTarget.style.color = 'var(--text-dim)'}
+            <a
+              href={`mailto:${contact.email}`}
+              className="contact-icon-btn"
+              title="Email Direct"
+              aria-label="Email"
             >
-              <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>✉</span>
-              <span style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>{contact.email}</span>
+              <MailIcon size={22} />
             </a>
           )}
-          {contact?.phone && (
-            <a href={`tel:${contact.phone}`} style={{ display: 'flex', gap: '1rem', alignItems: 'center', textDecoration: 'none', color: 'var(--text-dim)', transition: 'color 0.3s' }}
-              onMouseOver={e => e.currentTarget.style.color = 'var(--primary)'}
-              onMouseOut={e => e.currentTarget.style.color = 'var(--text-dim)'}
-            >
-              <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>📞</span>
-              <span style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>{contact.phone}</span>
-            </a>
-          )}
-          {contact?.location && (
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', color: 'var(--text-dim)' }}>
-              <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>📍</span>
-              <span style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>{contact.location}</span>
-            </div>
-          )}
         </div>
-        {/* Social links */}
-        <div style={{ display: 'flex', gap: '1.25rem', marginTop: '2.5rem' }}>
-          {contact?.github && <a href={contact.github} target="_blank" rel="noreferrer" className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.78rem' }}>GitHub ↗</a>}
-          {contact?.linkedin && <a href={contact.linkedin} target="_blank" rel="noreferrer" className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.78rem' }}>LinkedIn ↗</a>}
-        </div>
+
+        {contact?.location && (
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', background: 'var(--bg-surface)', border: '1px solid var(--border)', padding: '6px 12px', borderRadius: 'var(--radius-sm)', fontSize: '0.8rem', fontFamily: 'var(--font-mono)' }}>
+            <MapPinIcon size={16} color="var(--accent)" />
+            <span>{contact.location} (Open to Relocation)</span>
+          </div>
+        )}
       </motion.div>
 
       {/* Right — form */}

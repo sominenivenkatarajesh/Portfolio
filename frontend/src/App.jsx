@@ -1,13 +1,48 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
+import Skills from './pages/Skills';
+import Projects from './pages/Projects';
 import { defaultPortfolioData } from './data/portfolioData';
 import './index.css';
 
-// Lazy load Three.js 3D scene to prevent blocking first paint
-const Scene = lazy(() => import('./components/Scene'));
+// Lazy load Three.js background ambient particles
+const BackgroundParticles = lazy(() => import('./components/Scene').then(m => ({ default: m.BackgroundParticles })));
 
-function App() {
+// Scroll to top or handle hash navigation on route change
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const scrollToHash = () => {
+        const id = hash.replace('#', '');
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+
+      if (!scrollToHash()) {
+        const timer1 = setTimeout(scrollToHash, 100);
+        const timer2 = setTimeout(scrollToHash, 300);
+        return () => {
+          clearTimeout(timer1);
+          clearTimeout(timer2);
+        };
+      }
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function AppContent() {
   const [data, setData] = useState(defaultPortfolioData);
 
   useEffect(() => {
@@ -28,14 +63,28 @@ function App() {
   }, []);
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#0a0a0a' }}>
+      <ScrollToTop />
       <Suspense fallback={null}>
-        <Scene />
+        <BackgroundParticles />
       </Suspense>
-      <Layout>
-        <Home data={data} />
+      <Layout contact={data?.contact}>
+        <Routes>
+          <Route path="/" element={<Home data={data} />} />
+          <Route path="/skills" element={<Skills data={data} />} />
+          <Route path="/projects" element={<Projects data={data} />} />
+          <Route path="*" element={<Home data={data} />} />
+        </Routes>
       </Layout>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 

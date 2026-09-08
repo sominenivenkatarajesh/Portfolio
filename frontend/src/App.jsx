@@ -4,6 +4,8 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
+import Internships from './pages/Internships';
+import Certifications from './pages/Certifications';
 import { defaultPortfolioData } from './data/portfolioData';
 import './index.css';
 
@@ -73,6 +75,8 @@ function AppContent() {
           <Route path="/" element={<Home data={data} />} />
           <Route path="/skills" element={<Skills data={data} />} />
           <Route path="/projects" element={<Projects data={data} />} />
+          <Route path="/internships" element={<Internships data={data} />} />
+          <Route path="/certifications" element={<Certifications data={data} />} />
           <Route path="*" element={<Home data={data} />} />
         </Routes>
       </Layout>

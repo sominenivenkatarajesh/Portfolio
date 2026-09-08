@@ -22,7 +22,7 @@ const Layout = ({ children, contact }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isSpecialPage = location.pathname === '/skills' || location.pathname === '/projects';
+  const isSpecialPage = location.pathname === '/skills' || location.pathname === '/projects' || location.pathname === '/internships' || location.pathname === '/certifications';
 
   const handleHireMeClick = (e) => {
     e.preventDefault();
@@ -37,12 +37,32 @@ const Layout = ({ children, contact }) => {
     }
   };
 
+  const handleLogoClick = (e) => {
+    if (e) e.preventDefault();
+    setMobileMenuOpen(false);
+
+    if (location.pathname === '/') {
+      // Smoothly scroll to the very top of home page
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      if (window.location.hash) {
+        window.history.replaceState(null, '', '/');
+      }
+    } else {
+      // Act as back button to home page and scroll to top
+      navigate('/');
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }, 50);
+    }
+  };
+
   const navItems = [
     { label: 'About', href: isSpecialPage ? '/#about' : '#about' },
     { label: 'Skills', href: '/skills', isRoute: true },
     { label: 'Projects', href: '/projects', isRoute: true },
-    { label: 'Internships', href: isSpecialPage ? '/#internships' : '#internships' },
-    { label: 'Certifications', href: isSpecialPage ? '/#certifications' : '#certifications' },
+    { label: 'Internships', href: '/internships', isRoute: true },
+    { label: 'Certifications', href: '/certifications', isRoute: true },
     { label: 'Achievements', href: isSpecialPage ? '/#achievements' : '#achievements' },
     { label: 'Education', href: isSpecialPage ? '/#education' : '#education' },
   ];
@@ -56,8 +76,19 @@ const Layout = ({ children, contact }) => {
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <div className="navbar-content">
-            {/* Logo */}
-            <Link to="/" className="navbar-logo" title="Somineni Venkata Rajesh">
+            {/* Logo / Back Button / Scroll to Top */}
+            <Link
+              to="/"
+              onClick={handleLogoClick}
+              className="navbar-logo"
+              title={location.pathname !== '/' ? "Back to Home" : "Scroll to Top"}
+              aria-label="Somineni Venkata Rajesh"
+            >
+              {location.pathname !== '/' && (
+                <span className="logo-back-arrow" aria-hidden="true">
+                  ←
+                </span>
+              )}
               <span className="logo-bracket">[</span>SVR<span className="logo-bracket">]</span>
             </Link>
 
@@ -68,7 +99,7 @@ const Layout = ({ children, contact }) => {
                   <Link
                     key={item.label}
                     to={item.href}
-                    className={`nav-item ${((location.pathname === '/skills' && item.label === 'Skills') || (location.pathname === '/projects' && item.label === 'Projects')) ? 'active' : ''}`}
+                    className={`nav-item ${location.pathname === item.href ? 'active' : ''}`}
                   >
                     {item.label}
                   </Link>
@@ -151,20 +182,13 @@ const Layout = ({ children, contact }) => {
       <footer className="footer">
         <div className="container">
           <div className="footer-content">
-            <div className="navbar-logo" style={{ fontSize: '1.25rem' }}>
+            <div
+              className="navbar-logo"
+              style={{ fontSize: '1.35rem', cursor: 'pointer' }}
+              onClick={handleLogoClick}
+              title="Return to Top"
+            >
               <span className="logo-bracket">[</span>SVR<span className="logo-bracket">]</span>
-              <span className="logo-tag" style={{ color: 'var(--text-secondary)' }}>STATUS: ALL_SYSTEMS_OPERATIONAL</span>
-            </div>
-
-            {/* Footer Navigation Links without Contact */}
-            <div className="footer-nav-links" style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center', margin: '6px 0 10px' }}>
-              <Link to="/#about" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>About</Link>
-              <Link to="/skills" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>Skills</Link>
-              <Link to="/projects" className="footer-nav-link" style={{ color: 'var(--accent)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>Projects</Link>
-              <Link to="/#internships" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>Training</Link>
-              <Link to="/#certifications" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>Certifications</Link>
-              <Link to="/#achievements" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>Achievements</Link>
-              <Link to="/#education" className="footer-nav-link" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>Education</Link>
             </div>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>

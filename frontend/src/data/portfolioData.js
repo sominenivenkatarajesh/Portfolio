@@ -196,30 +196,69 @@ export const defaultPortfolioData = {
   internships: [
     {
       id: 1,
-      role: "Full-Stack Web Development Training",
+      title: "Full-Stack Web Development Training",
+      subtitle: "SFJ Technologies • Hybrid",
+      role: "Full-Stack Web Development Trainee",
       company: "SFJ Technologies",
-      period: "Jun 2024 – Aug 2024",
-      location: "Hybrid",
+      category: "FULL-STACK / MERN",
+      featured: true,
       description: "Completed comprehensive training on building full-stack web applications with React.js, Node.js, Express.js, and MongoDB. Created RESTful APIs, connected databases, and built responsive frontend user interfaces.",
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Postman"]
+      impact: "Developed hands-on full-stack applications with authenticated REST APIs, CRUD database models, and responsive React UIs.",
+      highlights: [
+        "Constructed modular RESTful API endpoints with Express.js, MongoDB Atlas, and JWT authentication",
+        "Built responsive single-page web applications utilizing React hooks, reusable components, and Tailwind CSS",
+        "Conducted API testing and validation workflows with Postman collections and Git version control"
+      ],
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Postman", "Git"],
+      certificate: "https://www.nasscom.in",
+      period: "Jun 2024 – Aug 2024",
+      date: "2024",
+      location: "Hybrid",
+      status: "CERTIFIED"
     },
     {
       id: 2,
-      role: "Cloud & Programming Training",
+      title: "Cloud & Linux Infrastructure Training",
+      subtitle: "EduSkills Academy • Remote",
+      role: "Cloud & Programming Trainee",
       company: "EduSkills Academy",
-      period: "Jan 2024 – Apr 2024",
-      location: "Remote",
+      category: "CLOUD / DEVOPS",
+      featured: false,
       description: "Underwent structured practical training on AWS cloud basics (EC2 instances), Linux operating system commands, and backend scripting using Python.",
-      tech: ["AWS EC2", "Python", "Linux", "Git"]
+      impact: "Provisioned and configured cloud compute instances, mastered Bash command line, and automated system tasks with Python.",
+      highlights: [
+        "Provisioned and managed AWS EC2 virtual machines, security groups, and key-pair SSH authentication",
+        "Wrote automated Python utility scripts to parse server logs and execute automated cron routines",
+        "Mastered core Linux system administration, file permissions, directory navigation, and package management"
+      ],
+      tech: ["AWS EC2", "Python", "Linux", "Git", "Bash"],
+      certificate: "https://education.oracle.com",
+      period: "Jan 2024 – Apr 2024",
+      date: "2024",
+      location: "Remote",
+      status: "CERTIFIED"
     },
     {
       id: 3,
+      title: "Web Development Training Intern",
+      subtitle: "TechSolutions Labs • India",
       role: "Web Development Training Intern",
       company: "TechSolutions Labs",
-      period: "Jun 2023 – Nov 2023",
-      location: "India",
+      category: "FRONTEND / WEB",
+      featured: false,
       description: "Learned hands-on frontend web development fundamentals, developing interactive UI components with JavaScript, HTML5, CSS3, and connecting external REST APIs.",
-      tech: ["JavaScript", "HTML5", "CSS3", "Git", "REST APIs"]
+      impact: "Engineered responsive client interfaces and integrated third-party RESTful APIs for real-time web experiences.",
+      highlights: [
+        "Built dynamic UI components utilizing vanilla JavaScript (ES6+), DOM manipulation, and CSS Grid/Flexbox",
+        "Integrated asynchronous fetch requests to consume third-party JSON REST APIs seamlessly",
+        "Collaborated using Git version control and participated in code reviews and responsive design testing"
+      ],
+      tech: ["JavaScript", "HTML5", "CSS3", "Git", "REST APIs"],
+      certificate: "https://www.linkedin.com",
+      period: "Jun 2023 – Nov 2023",
+      date: "2023",
+      location: "India",
+      status: "CERTIFIED"
     }
   ],
   certifications: [
@@ -229,7 +268,7 @@ export const defaultPortfolioData = {
       issuer: "SFJ / NASSCOM",
       date: "Feb 2026",
       type: "Certification",
-      description: "Practical training on Generative AI concepts, prompt engineering principles, and understanding AI-powered development tools.",
+      description: "Generative AI concepts, prompt engineering principles, and AI-powered development tools.",
       credentialUrl: "https://www.nasscom.in"
     },
     {
@@ -238,7 +277,7 @@ export const defaultPortfolioData = {
       issuer: "Oracle University",
       date: "Apr 2026",
       type: "Certification",
-      description: "Fundamental knowledge in database management concepts, data ingestion workflows, and relational database handling.",
+      description: "Database management concepts, data ingestion workflows, and relational database handling.",
       credentialUrl: "https://education.oracle.com"
     },
     {
@@ -247,17 +286,8 @@ export const defaultPortfolioData = {
       issuer: "Trailhead / Salesforce",
       date: "Dec 2024",
       type: "Certification",
-      description: "Certified understanding of Salesforce ecosystem fundamentals, AI principles, and CRM data management.",
+      description: "Salesforce ecosystem fundamentals, AI principles, and CRM data management.",
       credentialUrl: "https://trailhead.salesforce.com"
-    },
-    {
-      id: 4,
-      title: "Full-Stack Web Development Certificate",
-      issuer: "SFJ Technologies",
-      date: "Aug 2024",
-      type: "Training Certificate",
-      description: "Certificate of completion for intensive training in MERN stack development, REST API design, and database integration.",
-      credentialUrl: "https://github.com/sominenivenkatarajesh"
     }
   ],
   achievements: [

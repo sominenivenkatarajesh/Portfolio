@@ -332,18 +332,40 @@ a {
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--text-pure);
   text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar-logo:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--accent-glow);
 }
 
 .navbar-logo .logo-bracket {
   color: var(--accent);
   font-weight: 900;
+}
+
+.navbar-logo .logo-back-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-right: 2px;
+  transition: transform var(--transition-fast);
+}
+
+.navbar-logo:hover .logo-back-arrow {
+  transform: translateX(-4px);
 }
 
 .navbar-logo .logo-tag {
@@ -1422,6 +1444,190 @@ a {
 
 .cert-link:hover {
   color: var(--accent);
+}
+
+/* ── Certification Rectangle Card & Rotator (Compact Small) ──────────── */
+.cert-rect-container {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  padding: 10px 14px;
+}
+
+.cert-rect-card {
+  background: linear-gradient(135deg, #141414 0%, #0b0b0b 100%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.8), 0 0 16px -6px var(--accent-glow);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.cert-rect-card:hover {
+  border-color: var(--border-red);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.95), 0 0 24px -2px var(--accent-glow);
+}
+
+.cert-rect-content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cert-rect-left {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cert-rect-middle {
+  flex: 2;
+  min-width: 220px;
+  text-align: center;
+}
+
+.cert-rect-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-pure);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.cert-rect-right {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cert-rect-bottom {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cert-rect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 4px;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.cert-rect-btn:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 0 14px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .cert-rect-content-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  .cert-rect-left, .cert-rect-right {
+    justify-content: center;
+  }
+  .cert-rect-card {
+    padding: 14px 16px;
+  }
+}
+
+/* ── Certifications Page: Strict 3-at-one-plane Grid ──────────────────── */
+.cert-plane-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.cert-plane-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.cert-plane-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-red);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.9), 0 0 22px -4px var(--accent-glow);
+}
+
+.cert-plane-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.cert-plane-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cert-plane-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-pure);
+  margin: 0 0 14px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.cert-plane-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+@media (max-width: 820px) {
+  .cert-plane-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
 
 /* ── 7. Achievements Section ───────────────────────────────────────────── */

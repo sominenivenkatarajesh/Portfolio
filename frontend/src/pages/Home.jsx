@@ -70,17 +70,18 @@ const Home = ({ data }) => {
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
   const [isRotatorPaused, setIsRotatorPaused] = useState(false);
   const [activeModalProject, setActiveModalProject] = useState(null);
+  const [activeModalInternship, setActiveModalInternship] = useState(null);
 
   const totalProjects = projects ? projects.length : 0;
 
   // Auto-rotate effect (2 seconds)
   useEffect(() => {
-    if (isRotatorPaused || activeModalProject || totalProjects <= 1) return;
+    if (isRotatorPaused || activeModalProject || activeModalInternship || totalProjects <= 1) return;
     const interval = setInterval(() => {
       setActiveProjectIdx((prev) => (prev + 1) % totalProjects);
     }, 2000);
     return () => clearInterval(interval);
-  }, [isRotatorPaused, activeModalProject, totalProjects]);
+  }, [isRotatorPaused, activeModalProject, activeModalInternship, totalProjects]);
 
   const prevProject = () => {
     if (totalProjects <= 1) return;
@@ -92,11 +93,37 @@ const Home = ({ data }) => {
     setActiveProjectIdx((prev) => (prev + 1) % totalProjects);
   };
 
-  // Close modal on Escape key
+  // Certifications Auto-Rotation State
+  const [activeCertIdx, setActiveCertIdx] = useState(0);
+  const [isCertPaused, setIsCertPaused] = useState(false);
+  const [activeModalCert, setActiveModalCert] = useState(null);
+  const totalCerts = certifications ? certifications.length : 0;
+
+  useEffect(() => {
+    if (isCertPaused || activeModalCert || totalCerts <= 1) return;
+    const certTimer = setInterval(() => {
+      setActiveCertIdx((prev) => (prev + 1) % totalCerts);
+    }, 2800);
+    return () => clearInterval(certTimer);
+  }, [isCertPaused, activeModalCert, totalCerts]);
+
+  const prevCert = () => {
+    if (totalCerts <= 1) return;
+    setActiveCertIdx((prev) => (prev - 1 + totalCerts) % totalCerts);
+  };
+
+  const nextCert = () => {
+    if (totalCerts <= 1) return;
+    setActiveCertIdx((prev) => (prev + 1) % totalCerts);
+  };
+
+  // Close modals on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setActiveModalProject(null);
+        setActiveModalInternship(null);
+        setActiveModalCert(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -616,46 +643,226 @@ const Home = ({ data }) => {
             </p>
           </motion.div>
 
-          <div className="internships-grid">
-            {internships && internships.map((entry, idx) => (
-              <motion.div
-                key={entry.id || idx}
-                className="internship-card"
-                {...cardAnimation(idx)}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-                    <span className="project-cat-badge" style={{ margin: 0 }}>
-                      TRAINING [0{idx + 1}]
-                    </span>
-                    <BriefcaseIcon size={18} color="var(--accent)" />
+          <div className="projects-grid">
+            {internships && internships.map((entry, idx) => {
+              const hasCert = entry.certificate || entry.live;
+              const certUrl = entry.certificate || entry.live;
+
+              return (
+                <motion.div
+                  key={entry.id || idx}
+                  className="project-card"
+                  {...cardAnimation(idx)}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => setActiveModalInternship(entry)}
+                >
+                  <div>
+                    {/* Top Row: Date & Status Indicator */}
+                    <div className="rotating-card-meta">
+                      <span className="project-date-badge">🗓 {entry.period || entry.date}</span>
+                      <span className="project-live-indicator">
+                        <span className="live-pulse-dot" /> {entry.status || "COMPLETED"}
+                      </span>
+                    </div>
+
+                    {/* Category Badge */}
+                    {entry.category && (
+                      <span className="project-cat-badge" style={{ marginBottom: '8px' }}>
+                        {entry.category}
+                      </span>
+                    )}
+
+                    {/* Title & Role */}
+                    <h3 className="project-card-title">{entry.title || entry.role}</h3>
+
+                    {/* Subtitle: Company & Location */}
+                    <div className="project-card-sub" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
+                      <BriefcaseIcon size={13} color="var(--accent)" />
+                      <span>{entry.company}</span>
+                      {entry.location && <span>• {entry.location}</span>}
+                    </div>
+
+                    {/* Technology Used (Name + Icon) */}
+                    <div className="project-tech-tags" style={{ marginTop: '10px', marginBottom: '12px', gap: '6px' }}>
+                      {entry.tech?.map((t, i) => (
+                        <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <TechIcon name={t} size={14} />
+                          <span>{t}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Hint to Click for Full Details */}
+                    <div className="rotating-card-hint">
+                      <span>⚡ Click card to open full details & key learnings</span>
+                    </div>
                   </div>
 
-                  <h3 className="internship-role">{entry.role}</h3>
-                  <div className="internship-company">{entry.company}</div>
+                  {/* Action Link: Certificate Only */}
+                  {hasCert && certUrl !== "#" && (
+                    <div className="project-card-actions" onClick={(e) => e.stopPropagation()}>
+                      <a
+                        href={certUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-icon-btn primary"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', width: 'auto', padding: '0 14px', fontSize: '0.78rem', fontFamily: 'var(--font-mono)' }}
+                        title="View Certificate / Credential"
+                        aria-label="View Certificate"
+                      >
+                        <AwardIcon size={16} />
+                        <span>View Certificate</span>
+                      </a>
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
 
-                  <div className="internship-period">
-                    <span>🗓 {entry.period}</span>
-                    {entry.location && <span>• 📍 {entry.location}</span>}
-                  </div>
-
-                  <p className="internship-desc">
-                    {entry.description}
-                  </p>
-                </div>
-
-                {entry.tech && (
-                  <div className="project-tech-tags" style={{ marginTop: 'auto', marginBottom: 0, paddingTop: '14px', borderTop: '1px solid var(--border)' }}>
-                    {entry.tech.map((t, i) => (
-                      <span key={i} className="tech-tag">{t}</span>
-                    ))}
-                  </div>
-                )}
-              </motion.div>
-            ))}
+          {/* "View More" CTA Redirect Button to /internships */}
+          <div style={{ marginTop: '36px', display: 'flex', justifyContent: 'center' }}>
+            <Link
+              to="/internships"
+              className="btn-primary"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '14px 32px',
+                fontSize: '0.94rem',
+                fontWeight: 600,
+                letterSpacing: '0.04em'
+              }}
+            >
+              <SparklesIcon size={16} />
+              <span>Explore All Training & Internships</span>
+              <ExternalLinkIcon size={15} />
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* Full Training & Internship Detail Modal */}
+      <AnimatePresence>
+        {activeModalInternship && (
+          <div className="project-modal-backdrop" onClick={() => setActiveModalInternship(null)}>
+            <motion.div
+              className="project-modal-content"
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="project-modal-header">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <span className="project-cat-badge" style={{ margin: 0 }}>
+                      {activeModalInternship.category || "TRAINING"}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)' }}>
+                      🗓 {activeModalInternship.period || activeModalInternship.date}
+                    </span>
+                  </div>
+                  <h2 className="project-modal-title">{activeModalInternship.title || activeModalInternship.role}</h2>
+                  <div className="project-card-sub" style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <BriefcaseIcon size={14} color="var(--accent)" />
+                    <span>{activeModalInternship.company}</span>
+                    {activeModalInternship.location && <span>• {activeModalInternship.location}</span>}
+                  </div>
+                </div>
+
+                <button
+                  className="project-modal-close"
+                  onClick={() => setActiveModalInternship(null)}
+                  aria-label="Close modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="project-modal-body">
+                {activeModalInternship.impact && (
+                  <div className="project-modal-impact">
+                    <span style={{ color: 'var(--accent-bright)', fontWeight: 700 }}>⚡ KEY IMPACT & HIGHLIGHTS:</span>
+                    <p style={{ marginTop: '4px', color: 'var(--text-pure)' }}>{activeModalInternship.impact}</p>
+                  </div>
+                )}
+
+                {/* Key Bullet Points */}
+                {activeModalInternship.highlights && activeModalInternship.highlights.length > 0 && (
+                  <div style={{ marginBottom: '16px' }}>
+                    <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
+                      KEY LEARNINGS & RESPONSIBILITIES
+                    </h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {activeModalInternship.highlights.map((point, i) => (
+                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
+                          <span style={{ color: 'var(--accent-bright)', marginTop: '2px', flexShrink: 0 }}>⚡</span>
+                          <span>{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ marginBottom: '16px' }}>
+                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                    TRAINING & INTERNSHIP OVERVIEW
+                  </h4>
+                  <p style={{ color: 'var(--text-secondary)', lineHeight: '1.7', fontSize: '0.96rem' }}>
+                    {activeModalInternship.description}
+                  </p>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
+                    TECHNOLOGY & TOOLS STACK
+                  </h4>
+                  <div className="project-tech-tags" style={{ gap: '8px' }}>
+                    {activeModalInternship.tech?.map((t, i) => (
+                      <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 12px', fontSize: '0.82rem' }}>
+                        <TechIcon name={t} size={16} />
+                        <span>{t}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Modal Action Button: Certificate Only */}
+                {(activeModalInternship.certificate || activeModalInternship.live) && (
+                  <div style={{ display: 'flex', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                    <a
+                      href={activeModalInternship.certificate || activeModalInternship.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '11px 22px',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        textDecoration: 'none'
+                      }}
+                      title="View Certificate / Credential"
+                      aria-label="View Certificate"
+                    >
+                      <AwardIcon size={18} />
+                      <span>View Verified Certificate / Credential</span>
+                      <ExternalLinkIcon size={14} />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       <div className="section-divider" />
 
@@ -669,54 +876,248 @@ const Home = ({ data }) => {
             </p>
           </motion.div>
 
-          <div className="certifications-grid">
-            {certifications && certifications.map((cert, idx) => (
-              <motion.div
-                key={cert.id || idx}
-                className="cert-card"
-                {...cardAnimation(idx)}
+          {/* Auto-Rotating Rectangle Card Container (Pauses on Hover & Scales Up) */}
+          <div
+            className="cert-rect-container"
+            style={{ overflow: 'hidden' }}
+          >
+            {certifications && certifications.length > 0 && (() => {
+              const currentCert = certifications[activeCertIdx] || certifications[0];
+              const certUrl = currentCert.credentialUrl || currentCert.link;
+
+              return (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeCertIdx}
+                    initial={{ opacity: 0, x: 75 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -75 }}
+                    transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ scale: 1.035, y: -2 }}
+                    className="cert-rect-card"
+                    style={{ cursor: 'pointer' }}
+                    onMouseEnter={() => setIsCertPaused(true)}
+                    onMouseLeave={() => setIsCertPaused(false)}
+                    onClick={() => setActiveModalCert(currentCert)}
+                    title="Click to view enlarged certificate details"
+                  >
+                    {/* Content Row: Left (Platform), Middle (Certificate Name), Right (Date) */}
+                    <div className="cert-rect-content-row">
+                      {/* Left Side: Platform I Earned */}
+                      <div className="cert-rect-left">
+                        <span>🏢</span>
+                        <span>{currentCert.issuer}</span>
+                      </div>
+
+                      {/* Middle: Certificate Name (Clean, No Description) */}
+                      <div className="cert-rect-middle">
+                        <h3 className="cert-rect-title">
+                          {currentCert.title || currentCert.name}
+                        </h3>
+                      </div>
+
+                      {/* Right Side: Date of Completed */}
+                      <div className="cert-rect-right">
+                        <span className="project-date-badge">🗓 {currentCert.date}</span>
+                      </div>
+                    </div>
+
+                    {/* Bottom: View Certificate Button */}
+                    <div className="cert-rect-bottom" onClick={(e) => e.stopPropagation()}>
+                      {certUrl && certUrl !== "#" ? (
+                        <a
+                          href={certUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cert-rect-btn"
+                          title="View Certificate"
+                          aria-label="View Certificate"
+                        >
+                          <AwardIcon size={14} />
+                          <span>View Certificate</span>
+                          <ExternalLinkIcon size={12} />
+                        </a>
+                      ) : (
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                          VERIFIED // VALID CREDENTIAL
+                        </span>
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              );
+            })()}
+
+            {/* Subtle Minimal Dot Indicators */}
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', marginTop: '16px' }}>
+              <button
+                type="button"
+                onClick={prevCert}
+                aria-label="Previous certificate"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  fontSize: '1rem',
+                  padding: '2px 8px',
+                  transition: 'color 0.2s'
+                }}
+                onMouseOver={e => e.currentTarget.style.color = 'var(--accent)'}
+                onMouseOut={e => e.currentTarget.style.color = 'var(--text-muted)'}
               >
-                <div>
-                  <div className="cert-header">
-                    <div className="cert-icon-box">
-                      <AwardIcon size={24} />
-                    </div>
-                    <div>
-                      <h3 className="cert-title">{cert.title || cert.name}</h3>
-                      <div className="cert-issuer">🏢 {cert.issuer}</div>
-                    </div>
-                  </div>
+                ‹
+              </button>
 
-                  {cert.description && (
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '12px', lineHeight: '1.6' }}>
-                      {cert.description}
-                    </p>
-                  )}
-                </div>
+              {certifications && certifications.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActiveCertIdx(i)}
+                  style={{
+                    width: i === activeCertIdx ? '18px' : '6px',
+                    height: '5px',
+                    borderRadius: '3px',
+                    background: i === activeCertIdx ? 'var(--accent)' : '#333333',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease'
+                  }}
+                  aria-label={`Jump to certificate ${i + 1}`}
+                />
+              ))}
 
-                <div className="cert-footer">
-                  <span className="cert-date">🗓 {cert.date}</span>
-                  {cert.credentialUrl && cert.credentialUrl !== "#" ? (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cert-link"
-                    >
-                      View Credential
-                      <ExternalLinkIcon size={13} color="var(--accent)" />
-                    </a>
-                  ) : (
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      VERIFIED // VALID
-                    </span>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+              <button
+                type="button"
+                onClick={nextCert}
+                aria-label="Next certificate"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  fontSize: '1rem',
+                  padding: '2px 8px',
+                  transition: 'color 0.2s'
+                }}
+                onMouseOver={e => e.currentTarget.style.color = 'var(--accent)'}
+                onMouseOut={e => e.currentTarget.style.color = 'var(--text-muted)'}
+              >
+                ›
+              </button>
+            </div>
+
+            {/* "View More" CTA Button linking to /certifications */}
+            <div style={{ marginTop: '24px', display: 'flex', justifyContent: 'center' }}>
+              <Link
+                to="/certifications"
+                className="btn-primary"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '14px 32px',
+                  fontSize: '0.94rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.04em'
+                }}
+              >
+                <SparklesIcon size={16} />
+                <span>View More Certifications</span>
+                <ExternalLinkIcon size={15} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Enlarged Certificate Detail Modal */}
+      <AnimatePresence>
+        {activeModalCert && (
+          <div className="project-modal-backdrop" onClick={() => setActiveModalCert(null)}>
+            <motion.div
+              className="project-modal-content"
+              style={{ maxWidth: '580px' }}
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="project-modal-header">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <span className="project-cat-badge" style={{ margin: 0 }}>
+                      VERIFIED CERTIFICATE
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)' }}>
+                      🗓 {activeModalCert.date}
+                    </span>
+                  </div>
+                  <h2 className="project-modal-title" style={{ fontSize: '1.35rem' }}>
+                    {activeModalCert.title || activeModalCert.name}
+                  </h2>
+                  <div className="project-card-sub" style={{ marginTop: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>🏢 Platform / Issuer:</span>
+                    <strong style={{ color: 'var(--text-pure)' }}>{activeModalCert.issuer}</strong>
+                  </div>
+                </div>
+
+                <button
+                  className="project-modal-close"
+                  onClick={() => setActiveModalCert(null)}
+                  aria-label="Close modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="project-modal-body">
+                {activeModalCert.description && (
+                  <div style={{ marginBottom: '18px' }}>
+                    <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                      CREDENTIAL OVERVIEW
+                    </h4>
+                    <p style={{ color: 'var(--text-secondary)', lineHeight: '1.65', fontSize: '0.94rem' }}>
+                      {activeModalCert.description}
+                    </p>
+                  </div>
+                )}
+
+                {/* Modal Action Button */}
+                <div style={{ display: 'flex', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                  {(activeModalCert.credentialUrl || activeModalCert.link) && (
+                    <a
+                      href={activeModalCert.credentialUrl || activeModalCert.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '11px 24px',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        textDecoration: 'none'
+                      }}
+                      title="View Official Certificate"
+                      aria-label="View Official Certificate"
+                    >
+                      <AwardIcon size={18} />
+                      <span>View Official Credential / Certificate</span>
+                      <ExternalLinkIcon size={14} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       <div className="section-divider" />
 

@@ -32,7 +32,7 @@ const Projects = ({ data }) => {
               ALL <span className="text-red-glow">PROJECTS</span>
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: '2px 0 0', fontFamily: 'var(--font-mono)' }}>
-              Full-Stack MERN, Python Automation, AWS Cloud & Java Systems
+              Full-Stack MERN, Django (Python), PHP & MySQL Architecture
             </p>
           </div>
 

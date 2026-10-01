@@ -18,7 +18,7 @@ module.exports = (req, res) => {
     sortedData.experience.sort((a, b) => parseDate(b.period) - parseDate(a.period));
   }
   if (sortedData.achievements) {
-    sortedData.achievements.sort((a, b) => parseDate(b.year) - parseDate(a.year));
+    sortedData.achievements.sort((a, b) => parseDate(b.year || b.date) - parseDate(a.year || a.date));
   }
   if (sortedData.projects) {
     sortedData.projects.sort((a, b) => parseDate(b.date) - parseDate(a.date));

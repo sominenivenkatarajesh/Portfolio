@@ -1,165 +1,137 @@
 const portfolioData = {
   name: "Somineni Venkata Rajesh",
   badge: "4TH YEAR B.TECH CSE — FULL-STACK & SOFTWARE DEVELOPER",
-  title: "Full-Stack Developer & Security-Minded Engineer",
-  tagline: "I engineer high-performance web applications and resilient APIs with security baked in from day one. Final-year CSE student focused on shipping clean, scalable, and cloud-deployed software.",
-  valueProposition: "Building responsive, modern full-stack web applications and robust software systems with a strong foundation in Java, Python, and cloud platforms.",
+  title: "Full-Stack Developer & Software Engineer",
+  tagline: "I engineer high-performance web applications and resilient systems with MERN Stack, Django, PHP, and Python. Final-year CSE student at LPU focused on building scalable, secure, and production-ready software.",
+  valueProposition: "Building responsive, modern full-stack web applications and robust software systems with a strong foundation in JavaScript, Java, PHP, and Python.",
   about: {
-    bio: "I am a 4th-year Computer Science & Engineering student and an aspiring Full-Stack Web Developer. Currently undergoing professional industry training, I have a strong foundation in developing interactive web applications using React.js, Node.js, and Express.js, alongside software programming in Python and Java.",
-    focus: "Currently focused on full-stack web development, building clean RESTful APIs, mastering object-oriented principles, and deploying cloud-backed applications on AWS EC2 and exploring Salesforce platforms.",
+    bio: "I am a 4th-year Computer Science & Engineering student at Lovely Professional University and an aspiring Full-Stack Web Developer. With hands-on expertise across MERN Stack, Django, PHP, and modern databases like MySQL and PostgreSQL, I specialize in building secure, user-centric web applications and scalable APIs.",
+    focus: "Currently focused on full-stack web development, building clean RESTful APIs, securing architectures against vulnerabilities, and containerizing software with Docker.",
     profileImage: "/profile.jpg",
     quickFacts: [
       { label: "Academic Year", value: "4th Year B.Tech CSE" },
-      { label: "Current Status", value: "Fresher / Industry Training" },
+      { label: "Institution", value: "Lovely Professional University" },
       { label: "Target Role", value: "Full-Stack Web / Software Engineer" },
-      { label: "Core Stack", value: "MERN Stack, Python, Java" },
-      { label: "Cloud & Platforms", value: "AWS EC2, Salesforce, Git" },
+      { label: "Core Stack", value: "MERN Stack, Django, PHP, Python" },
+      { label: "Databases & Tools", value: "MySQL, PostgreSQL, Docker, Git" },
       { label: "Availability", value: "Available for Entry Roles & Internships" }
     ],
-    motto: "CLEAN_CODE // CONTINUOUS_LEARNING // FULL_STACK_DEV"
+    motto: "CLEAN_CODE // ROBUST_SECURITY // FULL_STACK_DEV"
   },
   skills: [
     {
-      category: "Frontend",
-      icon: "Code",
-      tag: "UI & CLIENT-SIDE",
-      items: [
-        { name: "React.js", level: "Proficient", percentage: 90, desc: "Single Page Apps, Hooks, Virtual DOM & State Management" },
-        { name: "JavaScript (ES6+)", level: "Proficient", percentage: 90, desc: "Async/Await, Closures, DOM & Modern Web APIs" },
-        { name: "HTML5 & CSS3", level: "Expert", percentage: 95, desc: "Semantic Markup, Flexbox, Grid & Responsive Layouts" },
-        { name: "Tailwind CSS", level: "Proficient", percentage: 88, desc: "Utility-first modern styling & custom cyber themes" },
-        { name: "Responsive UI Design", level: "Proficient", percentage: 92, desc: "Mobile-first, cross-browser compatible layouts" },
-        { name: "Framer Motion", level: "Intermediate", percentage: 80, desc: "Smooth micro-interactions & entry animations" }
-      ]
-    },
-    {
-      category: "Backend",
-      icon: "Server",
-      tag: "APIS & LOGIC",
-      items: [
-        { name: "Node.js", level: "Proficient", percentage: 88, desc: "Event-driven architecture, NPM & asynchronous runtime" },
-        { name: "Express.js", level: "Proficient", percentage: 88, desc: "RESTful API routing, middleware & error handling" },
-        { name: "RESTful APIs", level: "Proficient", percentage: 90, desc: "CRUD endpoints, JSON payload serialization & status codes" },
-        { name: "Python Scripting", level: "Proficient", percentage: 85, desc: "Backend data parsing, automation & API integrations" },
-        { name: "Java Backend", level: "Proficient", percentage: 85, desc: "Object-oriented backend design & algorithmic logic" },
-        { name: "JWT & Security", level: "Intermediate", percentage: 78, desc: "Token authentication, CORS & route protection" }
-      ]
-    },
-    {
-      category: "Database",
-      icon: "Database",
-      tag: "STORAGE & QUERIES",
-      items: [
-        { name: "MongoDB", level: "Proficient", percentage: 85, desc: "NoSQL document storage, schemas & Mongoose ORM" },
-        { name: "MySQL", level: "Proficient", percentage: 85, desc: "Relational database modeling, joins & indexing" },
-        { name: "Database Schema Design", level: "Intermediate", percentage: 80, desc: "ER diagrams, normalization & relational constraints" },
-        { name: "CRUD Operations", level: "Proficient", percentage: 90, desc: "Efficient read/write queries & aggregation pipelines" },
-        { name: "SQL Queries", level: "Proficient", percentage: 82, desc: "Structured data queries, indexing & table management" }
-      ]
-    },
-    {
       category: "Languages",
       icon: "Terminal",
-      tag: "SYNTAX & CORE",
+      tag: "SYNTAX & FOUNDATIONS",
+      desc: "Core programming languages, object-oriented software engineering principles, and backend logic.",
       items: [
-        { name: "Java", level: "Proficient", percentage: 88, desc: "Core OOP, Collections, Multi-threading & Data Structures" },
-        { name: "Python", level: "Proficient", percentage: 86, desc: "Automation, algorithms, scripting & data processing" },
-        { name: "JavaScript", level: "Proficient", percentage: 90, desc: "Modern ES6+, functional paradigms & event loops" },
-        { name: "C / C++ Basics", level: "Intermediate", percentage: 75, desc: "Memory pointers, arrays & foundational algorithms" },
-        { name: "SQL", level: "Proficient", percentage: 84, desc: "Relational queries, table definitions & transactions" }
+        { name: "JavaScript", level: "Proficient", percentage: 92, desc: "Modern ES6+, Asynchronous programming, DOM APIs, and MERN stack logic" },
+        { name: "Java", level: "Proficient", percentage: 88, desc: "Object-oriented programming, data structures, collections, and multi-threading" },
+        { name: "PHP", level: "Proficient", percentage: 85, desc: "Server-side scripting, RBAC systems, relational MySQL modeling, and PHPMailer" },
+        { name: "Python", level: "Proficient", percentage: 88, desc: "Django web framework, automation, algorithms, data processing, and REST APIs" }
       ]
     },
     {
-      category: "Tools",
-      icon: "Cpu",
-      tag: "DEVOPS & WORKFLOW",
+      category: "Frameworks",
+      icon: "Code",
+      tag: "WEB & UI ECOSYSTEMS",
+      desc: "Full-stack web frameworks, responsive layout architectures, and component-driven libraries.",
       items: [
-        { name: "AWS EC2", level: "Familiar", percentage: 75, desc: "Linux instance configuration, SSH keys & cloud hosting" },
-        { name: "Git & GitHub", level: "Proficient", percentage: 90, desc: "Branching, PRs, version control & remote collaboration" },
-        { name: "Postman API Tool", level: "Proficient", percentage: 88, desc: "Endpoint testing, environment variables & documentation" },
-        { name: "VS Code", level: "Expert", percentage: 95, desc: "Extensions, debugging, terminal workflow & linting" },
-        { name: "Linux Basics", level: "Intermediate", percentage: 78, desc: "Bash commands, file permissions & SSH workflows" },
-        { name: "Salesforce Platform", level: "Familiar", percentage: 70, desc: "Ecosystem overview, CRM objects & AI foundations" }
+        { name: "HTML and CSS", level: "Expert", percentage: 95, desc: "Semantic HTML5, CSS3, Flexbox, Grid, CSS animations & responsive design" },
+        { name: "MERN Stack", level: "Proficient", percentage: 92, desc: "Full-stack development with MongoDB, Express.js, React.js, and Node.js" },
+        { name: "Django", level: "Proficient", percentage: 86, desc: "Python framework, MTV architecture, ORM, RESTful APIs & admin dashboards" },
+        { name: "Tailwind CSS", level: "Proficient", percentage: 90, desc: "Utility-first modern styling, responsive layouts & custom design systems" },
+        { name: "React.js", level: "Proficient", percentage: 92, desc: "Component architecture, Hooks, Virtual DOM, and modern SPA interfaces" },
+        { name: "Socket.IO", level: "Proficient", percentage: 88, desc: "Bi-directional real-time communication & WebRTC media streaming" }
+      ]
+    },
+    {
+      category: "Tools/Platforms",
+      icon: "Cpu",
+      tag: "DATABASES & DEVOPS PLATFORMS",
+      desc: "Relational and cloud data stores, containerization workflows, and version control.",
+      items: [
+        { name: "MySQL", level: "Proficient", percentage: 88, desc: "Relational database modeling, complex joins, 8+ table schemas & indexing" },
+        { name: "Salesforce", level: "Familiar", percentage: 76, desc: "Salesforce Certified AI Associate, CRM ecosystem & platform fundamentals" },
+        { name: "PostgreSQL", level: "Proficient", percentage: 86, desc: "Advanced relational models, dynamic product variants & production queries" },
+        { name: "Docker", level: "Proficient", percentage: 82, desc: "Containerizing full-stack applications, Dockerfile configurations & deployment" },
+        { name: "Git", level: "Proficient", percentage: 90, desc: "Version control, branching workflows, PRs, and collaborative GitHub management" },
+        { name: "AWS EC2", level: "Familiar", percentage: 78, desc: "Linux instance configuration, SSH keys & cloud hosting" }
+      ]
+    },
+    {
+      category: "Soft Skills",
+      icon: "Sparkles",
+      tag: "COLLABORATION & PROBLEM-SOLVING",
+      desc: "Analytical reasoning, fast technical assimilation, cross-functional collaboration, and communication.",
+      items: [
+        { name: "Problem-Solving", level: "Expert", percentage: 95, desc: "LeetCode Data Navigator, algorithmic badges & debugging complex vulnerabilities" },
+        { name: "Team Work", level: "Proficient", percentage: 92, desc: "Collaborative hackathon participation, code reviews & cross-functional coordination" },
+        { name: "Communication", level: "Proficient", percentage: 90, desc: "Technical documentation, API specifications & clear stakeholder communication" },
+        { name: "Quick Learning", level: "Expert", percentage: 95, desc: "Rapid adoption of new stacks from Django & PHP to MERN and AI models" },
+        { name: "Adaptability", level: "Proficient", percentage: 92, desc: "Seamlessly pivoting across languages, platforms, and modern framework ecosystems" }
       ]
     }
   ],
   projects: [
     {
       id: 1,
-      title: "Chatly — Real-Time Chat Platform",
-      subtitle: "MERN Stack Real-Time Communication",
+      title: "ChatApp — Real-Time Messaging Platform (Chatly)",
+      subtitle: "MERN Stack, Socket.IO & WebRTC Voice/Video Calling",
       category: "FULL-STACK / MERN",
       featured: true,
-      description: "A full-featured real-time chat application built using React, Node.js, Express.js, and MongoDB with Socket.IO for instant two-way messaging across active chat rooms.",
-      impact: "Seamless real-time message delivery, user authentication with JWT, and responsive UI for mobile and desktop screens.",
+      description: "Built Chatly, a full-stack real-time messaging platform (MERN, Socket.io, Zustand) supporting 1:1/group chat, WebRTC voice/video calling, and synchronized music listening rooms. Hardened backend security by fixing 5 critical vulnerabilities exposed credentials, IDOR, and account enumeration through JWT auth, membership authorization, and ratelimiting. Delivered a premium responsive UI, crafting a custom design system with Framer Motion animations, Cloudinary image uploads, and consistent theming across all pages.",
+      impact: "Hardened backend security against 5 critical vulnerabilities while delivering real-time WebRTC audio/video and synchronized listening rooms.",
       highlights: [
-        "Bi-directional instant messaging with Socket.IO rooms & active user connection tracking",
-        "Secure user authentication with JWT tokens & encrypted MongoDB credentials",
-        "Mobile-first responsive interface styled with Tailwind CSS & real-time notifications"
+        "Built Chatly, a full-stack real-time messaging platform (MERN, Socket.io, Zustand) supporting 1:1/group chat, WebRTC voice/video calling, and synchronized music listening rooms.",
+        "Hardened backend security by fixing 5 critical vulnerabilities exposed credentials, IDOR, and account enumeration through JWT auth, membership authorization, and ratelimiting.",
+        "Delivered a premium responsive UI, crafting a custom design system with Framer Motion animations, Cloudinary image uploads, and consistent theming across all pages."
       ],
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Tailwind CSS"],
+      tech: ["MERN Stack", "Socket.IO", "YouTube API", "JavaScript", "HTML5", "CSS3"],
       github: "https://github.com/sominenivenkatarajesh/chatapp",
       live: "https://chatapp-kzdvart5r-sominenivenkatarajeshs-projects.vercel.app/login",
-      date: "2025"
+      date: "Apr’ 26 – Jun’ 26"
     },
     {
       id: 2,
-      title: "Acdyon / Pulse Web Platform",
-      subtitle: "Responsive Modern Web Application",
-      category: "FRONTEND / REACT",
-      featured: false,
-      description: "A responsive modern SaaS landing and dashboard interface designed with modular React components, clean styling, and fluid interactive layouts.",
-      impact: "Fast page load times, intuitive navigation, and clean reusable UI components.",
+      title: "Find Style — Multi-Vendor E-Commerce Platform",
+      subtitle: "Django (Python), PostgreSQL & RESTful APIs",
+      category: "FULL-STACK / DJANGO",
+      featured: true,
+      description: "Architected a multi-vendor e-commerce platform featuring a dual-user ecosystem with personalized dashboards for storefront management, global inventory, and revenue tracking. Engineered complex business logic for dynamic product variants and multi-stage order tracking (Pending, Shipped, Delivered) with a secure, multi-method checkout process. Integrated RESTful APIs for real-time pin code validation, verified-purchase reviews, and automated email notifications to enhance the end-to-end user experience.",
+      impact: "Engineered dynamic variant management, multi-stage order tracking, and automated email notifications with verified purchase reviews.",
       highlights: [
-        "Architected modular, reusable React components with clean local and global state",
-        "Optimized asset pipelines and responsive layouts for 95+ Lighthouse performance",
-        "Engineered smooth micro-interactions and high-conversion SaaS dashboard sections"
+        "Architected a multi-vendor e-commerce platform featuring a dual-user ecosystem with personalized dashboards for storefront management, global inventory, and revenue tracking.",
+        "Engineered complex business logic for dynamic product variants and multi-stage order tracking (Pending, Shipped, Delivered) with a secure, multi-method checkout process.",
+        "Integrated RESTful APIs for real-time pin code validation, verified-purchase reviews, and automated email notifications to enhance the end-to-end user experience."
       ],
-      tech: ["React.js", "JavaScript", "Tailwind CSS", "HTML5", "CSS3"],
-      github: "https://github.com/sominenivenkatarajesh",
+      tech: ["Django", "Python", "PostgreSQL", "HTML5", "CSS3", "JavaScript"],
+      github: "https://github.com/sominenivenkatarajesh/Find-Style",
       live: null,
-      date: "2025"
+      date: "Jan’ 26 – Feb’ 26"
     },
     {
       id: 3,
-      title: "Employee Management System",
-      subtitle: "Full-Stack Database Application",
-      category: "WEB / DATABASE",
-      featured: false,
-      description: "An administrative web portal for managing employee records, departmental operations, and secure database CRUD transactions.",
-      impact: "Streamlined employee data operations with structured MySQL database tables and authenticated access.",
+      title: "Employee Management System (EMS)",
+      subtitle: "Full-Stack PHP, MySQL & Docker Containerization",
+      category: "FULL-STACK / PHP",
+      featured: true,
+      description: "Developed a full-stack Employee Management System using PHP and MySQL with role-based access control (RBAC) for admin and employee login flows. Designed a relational database with 8+ interconnected tables (users, attendance, leaves, projects, payroll) and built modules for attendance tracking, leave approval workflows, and payroll management. Containerized the application using Docker and deployed it on Render, integrating PHPMailer for automated email notifications and audit logging for security tracking.",
+      impact: "Engineered 8+ relational tables with role-based access control (RBAC), Docker containerization on Render, and automated email logging.",
       highlights: [
-        "Implemented full administrative CRUD workflows with normalized relational MySQL tables",
-        "Designed authenticated session handling and department record tracking",
-        "Deployed functional production web application on InfinityFree cloud hosting"
+        "Developed a full-stack Employee Management System using PHP and MySQL with role-based access control (RBAC) for admin and employee login flows.",
+        "Designed a relational database with 8+ interconnected tables (users, attendance, leaves, projects, payroll) and built modules for attendance tracking, leave approval workflows, and payroll management.",
+        "Containerized the application using Docker and deployed it on Render, integrating PHPMailer for automated email notifications and audit logging for security tracking."
       ],
-      tech: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
+      tech: ["PHP", "MySQL", "Docker", "HTML5", "CSS3", "JavaScript", "Xampp"],
       github: "https://github.com/sominenivenkatarajesh/Employee-Management-System",
       live: "https://employeesmanagementsystem.infinityfreeapp.com/index.php",
-      date: "2024"
+      date: "Jan’ 26 – Feb’ 26"
     },
     {
       id: 4,
-      title: "Python Data Processing & Automation",
-      subtitle: "Backend Automation Tool",
-      category: "PYTHON / UTILITIES",
-      featured: false,
-      description: "Python automation scripts for data parsing, automated report formatting, and connecting to third-party REST APIs for structured output.",
-      impact: "Eliminated repetitive manual data entry tasks with Python scripting and JSON parsing.",
-      highlights: [
-        "Automated extraction and formatting of large datasets from unstructured JSON and CSV files",
-        "Integrated third-party RESTful APIs for real-time data ingestion and automated reporting",
-        "Reduced manual processing time by over 80% with robust Python error handling"
-      ],
-      tech: ["Python", "REST APIs", "JSON", "Automation"],
-      github: "https://github.com/sominenivenkatarajesh",
-      live: null,
-      date: "2024"
-    },
-    {
-      id: 5,
       title: "AWS EC2 Cloud Hosted Web Service",
-      subtitle: "Cloud Deployment & Hosting",
+      subtitle: "Cloud Deployment & Linux Management",
       category: "CLOUD / AWS",
       featured: false,
       description: "Configured and deployed a Node.js web server on an Amazon EC2 Linux instance with security groups, reverse proxy, and continuous uptime.",
@@ -169,15 +141,15 @@ const portfolioData = {
         "Configured NGINX reverse proxy and PM2 process management for high availability",
         "Established Git deployment workflow for continuous zero-downtime server updates"
       ],
-      tech: ["AWS EC2", "Node.js", "Linux", "NGINX", "Git"],
+      tech: ["AWS EC2", "Node.js", "Linux", "Git"],
       github: "https://github.com/sominenivenkatarajesh",
       live: null,
       date: "2024"
     },
     {
-      id: 6,
+      id: 5,
       title: "Java Object-Oriented Banking App",
-      subtitle: "Core Java Application",
+      subtitle: "Core Java Application & Data Architecture",
       category: "JAVA / OOP",
       featured: false,
       description: "A console-based object-oriented Java banking system implementing account management, transactional ledgers, exception handling, and file I/O.",
@@ -187,7 +159,7 @@ const portfolioData = {
         "Engineered transactional ledger processing with custom Java exception handling",
         "Integrated file I/O persistence for secure account records across user sessions"
       ],
-      tech: ["Java", "OOP", "File I/O", "Data Structures"],
+      tech: ["Java", "OOP", "File I/O"],
       github: "https://github.com/sominenivenkatarajesh",
       live: null,
       date: "2023"
@@ -231,7 +203,7 @@ const portfolioData = {
         "Wrote automated Python utility scripts to parse server logs and execute automated cron routines",
         "Mastered core Linux system administration, file permissions, directory navigation, and package management"
       ],
-      tech: ["AWS EC2", "Python", "Linux", "Git", "Bash"],
+      tech: ["AWS EC2", "Python", "Linux", "Git"],
       certificate: "https://education.oracle.com",
       period: "Jan 2024 – Apr 2024",
       date: "2024",
@@ -253,7 +225,7 @@ const portfolioData = {
         "Integrated asynchronous fetch requests to consume third-party JSON REST APIs seamlessly",
         "Collaborated using Git version control and participated in code reviews and responsive design testing"
       ],
-      tech: ["JavaScript", "HTML5", "CSS3", "Git", "REST APIs"],
+      tech: ["JavaScript", "HTML5", "CSS3", "Git"],
       certificate: "https://www.linkedin.com",
       period: "Jun 2023 – Nov 2023",
       date: "2023",
@@ -264,93 +236,94 @@ const portfolioData = {
   certifications: [
     {
       id: 1,
-      title: "NASSCOM GenAI Certification",
-      issuer: "SFJ / NASSCOM",
-      date: "Feb 2026",
+      title: "RAG with MongoDB",
+      issuer: "MongoDB",
+      date: "Jul’ 26",
       type: "Certification",
-      description: "Generative AI concepts, prompt engineering principles, and AI-powered development tools.",
-      credentialUrl: "https://www.nasscom.in"
+      description: "Mastered Retrieval-Augmented Generation (RAG) architectural patterns, vector search embeddings, semantic data indexing, and integrating Large Language Models with MongoDB Atlas Vector Search.",
+      credentialUrl: "https://learn.mongodb.com"
     },
     {
       id: 2,
-      title: "Oracle Data Platform Certified Associate",
-      issuer: "Oracle University",
-      date: "Apr 2026",
+      title: "Gen AI NASSCOM",
+      issuer: "SFJ / NASSCOM",
+      date: "Feb’ 26",
       type: "Certification",
-      description: "Database management concepts, data ingestion workflows, and relational database handling.",
-      credentialUrl: "https://education.oracle.com"
+      description: "Comprehensive certification in Generative AI foundations, prompt engineering principles, foundation models, and AI-powered modern application development certified under NASSCOM & SFJ.",
+      credentialUrl: "https://www.nasscom.in"
     },
     {
       id: 3,
+      title: "NPTEL Cloud Computing",
+      issuer: "NPTEL (SWAYAM)",
+      date: "Apr’ 25",
+      type: "Certification",
+      description: "In-depth certification covering distributed cloud infrastructure, virtualization, hypervisors, cloud storage, container models, and security architectures through NPTEL.",
+      credentialUrl: "https://nptel.ac.in"
+    },
+    {
+      id: 4,
       title: "Salesforce Certified AI Associate",
       issuer: "Trailhead / Salesforce",
-      date: "Dec 2024",
+      date: "Dec’ 24",
       type: "Certification",
-      description: "Salesforce ecosystem fundamentals, AI principles, and CRM data management.",
+      description: "Officially certified on Salesforce AI fundamentals, Einstein AI capabilities, trustworthy AI principles, CRM data governance, and ethical AI implementation.",
       credentialUrl: "https://trailhead.salesforce.com"
     }
   ],
   achievements: [
     {
       id: 1,
-      title: "Hackathon Participant & Finalist",
-      context: "University Level Hackathon 2024",
-      date: "2024",
-      statHighlight: "TOP FINALIST",
-      description: "Collaborated with an engineering team to build a working web application prototype within 36 hours, presenting full-stack features and clean architecture."
+      title: "LeetCode Data Navigator Badge",
+      context: "LeetCode SQL & Database Problem Solving",
+      date: "Apr’ 26",
+      statHighlight: "DATA NAVIGATOR",
+      description: "Earned the LeetCode Data Navigator Badge for SQL and database problem-solving, excelling in complex relational queries, joins, and window functions."
     },
     {
       id: 2,
-      title: "Problem Solving & Coding Badges",
-      context: "HackerRank & LeetCode",
-      date: "2024 – Present",
-      statHighlight: "500+ CHALLENGES SOLVED",
-      description: "Solved 500+ coding challenges in Java, Python, and JavaScript, building a strong base in arrays, strings, data structures, and algorithms."
+      title: "Level 6 Gold Badge — Java & Python",
+      context: "HackerRank Competitive Programming",
+      date: "Oct’ 25",
+      statHighlight: "LEVEL 6 GOLD BADGE",
+      description: "Earned the highest Level 6 Gold Badge in both Java and Python on HackerRank, solving extensive algorithmic and object-oriented programming challenges."
     },
     {
       id: 3,
-      title: "Active Open Source Contributor",
-      context: "GitHub Repositories",
-      date: "2023 – Present",
-      statHighlight: "1,200+ COMMITS",
-      description: "Consistently pushed code, built personal projects, and maintained repositories showcasing full-stack web and programming skills."
-    },
-    {
-      id: 4,
-      title: "Academic Distinction — 4th Year B.Tech",
-      context: "Lovely Professional University",
-      date: "2023 – Present",
-      statHighlight: "8.5 CGPA",
-      description: "Maintaining a consistent 8.5 CGPA across core Computer Science coursework including Data Structures, DBMS, Operating Systems, and Web Technologies."
+      title: "Code-a-Haunt Hackathon Finalist",
+      context: "National Code-a-Haunt Hackathon",
+      date: "Feb’ 24",
+      statHighlight: "SHORTLISTED LEVEL-2",
+      description: "Got shortlisted to Level-2 in the code-a-haunt national hackathon from a highly competitive pool of over 2,000+ developer participants."
     }
   ],
   education: [
     {
       id: 1,
-      degree: "B.Tech in Computer Science & Engineering",
+      degree: "Bachelor of Technology - Computer Science and Engineering",
       institution: "Lovely Professional University",
-      period: "2023 – 2027 (Currently in 4th Year)",
-      grade: "CGPA: 8.5 / 10",
+      period: "Aug’ 23 - Present",
+      grade: "CGPA: 6.55",
       location: "Punjab, India",
-      details: "Core Coursework: Data Structures & Algorithms, Object-Oriented Programming (Java/Python), Database Management Systems (MySQL/MongoDB), Web Technologies, Operating Systems, Computer Networks."
+      details: "Core Coursework: Computer Science and Engineering, Full-Stack Web Development, Data Structures & Algorithms, Object-Oriented Programming (Java, Python), Relational Database Management Systems (MySQL, PostgreSQL), Operating Systems."
     },
     {
       id: 2,
-      degree: "Senior Secondary (12th Grade) — MPC",
+      degree: "Intermediate",
       institution: "Narayana Junior College",
-      period: "2021 – 2023",
-      grade: "Percentage: 95.2%",
-      location: "India",
-      details: "Major: Mathematics, Physics, Chemistry, and Computer Science fundamentals with high distinction."
+      period: "Apr’ 21 - Mar’ 23",
+      grade: "Percentage: 87%",
+      location: "Tirupathi, Andhra Pradesh",
+      details: "Completed Higher Secondary Certificate with major coursework in Mathematics, Physics, and Chemistry (MPC)."
     },
     {
       id: 3,
-      degree: "Secondary School Certificate (10th Grade)",
-      institution: "Sri Chaitanya Techno School",
-      period: "2020 – 2021",
-      grade: "GPA: 10.0 / 10.0",
-      location: "India",
-      details: "State Board Top Performer with Gold Medal honors in Science and Mathematics."
+      degree: "Matriculation (10th Grade)",
+      institution: "Sri Chaitanya School",
+      period: "Apr’ 20 - Mar’ 21",
+      grade: "Percentage: 95%",
+      location: "Tirupathi, Andhra Pradesh",
+      details: "Secondary School Examination with high academic distinction of 95% across Mathematics, Science, and Social Studies."
     }
   ],
   contact: {

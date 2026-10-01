@@ -334,7 +334,7 @@ const Home = ({ data }) => {
               }}
             >
               <SparklesIcon size={15} />
-              <span>Explore Complete Skills Matrix (Frontend, Backend, Database, Languages, Tools)</span>
+              <span>Explore Complete Skills Matrix (Languages, Frameworks, Tools & Platforms, Soft Skills)</span>
               <ExternalLinkIcon size={14} />
             </Link>
           </motion.div>

@@ -24,45 +24,36 @@ function useShouldRender3D() {
   return shouldRender;
 }
 
-// Full comprehensive list of skills across Core, Frontend, Backend, Database, Languages, Tools
+// Full comprehensive list of skills across Languages, Frameworks, Tools/Platforms, and Soft Skills
 export const ALL_3D_SKILLS = [
-  // ── 1. FRONTEND CLUSTER ──
-  { id: 'react', name: 'React.js', tag: 'UI_FRAMEWORK', category: 'Frontend', color: '#61dafb', level: 'Proficient', desc: 'Single Page Applications, Hooks, Virtual DOM & State Management' },
-  { id: 'javascript', name: 'JavaScript', tag: 'ES6+_CORE', category: 'Frontend', color: '#f7df1e', level: 'Proficient', desc: 'Async/Await, Closures, DOM & Modern Web APIs' },
-  { id: 'tailwind', name: 'Tailwind CSS', tag: 'MODERN_CSS', category: 'Frontend', color: '#38bdf8', level: 'Proficient', desc: 'Utility-first modern styling & custom cyber themes' },
-  { id: 'htmlcss', name: 'HTML5 & CSS3', tag: 'MARKUP_STYLE', category: 'Frontend', color: '#e34f26', level: 'Expert', desc: 'Semantic Markup, Flexbox, Grid & Responsive Layouts' },
-  { id: 'responsive', name: 'Responsive UI', tag: 'UI_DESIGN', category: 'Frontend', color: '#ff1a1a', level: 'Proficient', desc: 'Mobile-first, cross-browser responsive layouts' },
-  { id: 'framermotion', name: 'Framer Motion', tag: 'ANIMATIONS', category: 'Frontend', color: '#ff0055', level: 'Intermediate', desc: 'Smooth micro-interactions & entry animations' },
-
-  // ── 2. BACKEND CLUSTER ──
-  { id: 'nodejs', name: 'Node.js', tag: 'RUNTIME', category: 'Backend', color: '#68a063', level: 'Proficient', desc: 'Event-driven architecture, NPM & asynchronous runtime' },
-  { id: 'express', name: 'Express.js', tag: 'REST_APIS', category: 'Backend', color: '#ffffff', level: 'Proficient', desc: 'RESTful API routing, middleware & error handling' },
-  { id: 'restapis', name: 'RESTful APIs', tag: 'ENDPOINTS', category: 'Backend', color: '#ff4d4d', level: 'Proficient', desc: 'CRUD endpoints, JSON payload serialization & status codes' },
-  { id: 'pythonscript', name: 'Python Scripting', tag: 'AI_BACKEND', category: 'Backend', color: '#3776ab', level: 'Proficient', desc: 'Backend data parsing, automation & API integrations' },
-  { id: 'javabackend', name: 'Java Backend', tag: 'OOP_SYS', category: 'Backend', color: '#f89820', level: 'Proficient', desc: 'Object-oriented backend design & algorithmic architecture' },
-  { id: 'jwtsecurity', name: 'JWT & Security', tag: 'SEC_AUTH', category: 'Backend', color: '#ff1a1a', level: 'Intermediate', desc: 'Token authentication, CORS & route protection' },
-
-  // ── 3. DATABASE CLUSTER ──
-  { id: 'mongodb', name: 'MongoDB', tag: 'NO_SQL_DB', category: 'Database', color: '#47a248', level: 'Proficient', desc: 'NoSQL document storage, schemas & Mongoose ORM' },
-  { id: 'mysql', name: 'MySQL', tag: 'SQL_DATA', category: 'Database', color: '#00758f', level: 'Proficient', desc: 'Relational database modeling, joins & indexing' },
-  { id: 'dbschema', name: 'Database Schema', tag: 'DATA_DESIGN', category: 'Database', color: '#ff9900', level: 'Intermediate', desc: 'ER diagrams, normalization & relational constraints' },
-  { id: 'crud', name: 'CRUD Operations', tag: 'DATA_PIPELINE', category: 'Database', color: '#61dafb', level: 'Proficient', desc: 'Efficient read/write queries & aggregation pipelines' },
-  { id: 'sql', name: 'SQL Queries', tag: 'QUERY_LANG', category: 'Database', color: '#00758f', level: 'Proficient', desc: 'Structured data queries, indexing & table management' },
-
-  // ── 4. LANGUAGES & CORE CS CLUSTER ──
+  // ── 1. LANGUAGES ──
+  { id: 'javascript', name: 'JavaScript', tag: 'ES6+_CORE', category: 'Languages', color: '#f7df1e', level: 'Proficient', desc: 'Async/Await, Closures, DOM & Modern Web APIs' },
   { id: 'java', name: 'Java', tag: 'CORE_JAVA', category: 'Languages', color: '#f89820', level: 'Proficient', desc: 'Core OOP, Collections, Multi-threading & Data Structures' },
-  { id: 'python', name: 'Python', tag: 'CORE_PYTHON', category: 'Languages', color: '#3776ab', level: 'Proficient', desc: 'Algorithms, automation, scripting & data processing' },
-  { id: 'cpp', name: 'C / C++ Basics', tag: 'NATIVE_CODE', category: 'Languages', color: '#00599c', level: 'Intermediate', desc: 'Memory pointers, arrays & foundational algorithms' },
-  { id: 'dsa', name: 'Data Structures', tag: 'ALGORITHMS', category: 'Languages', color: '#ff3333', level: 'Proficient', desc: 'Arrays, Trees, Graphs, Sorting & Algorithmic Problem Solving' },
-  { id: 'oop', name: 'OOP Principles', tag: 'CS_CORE', category: 'Languages', color: '#f89820', level: 'Proficient', desc: 'Encapsulation, Inheritance, Polymorphism & Clean Architecture' },
+  { id: 'php', name: 'PHP', tag: 'SERVER_SCRIPT', category: 'Languages', color: '#777bb4', level: 'Proficient', desc: 'Full-stack web scripting, RBAC auth flows & relational MySQL integrations' },
+  { id: 'python', name: 'Python', tag: 'CORE_PYTHON', category: 'Languages', color: '#3776ab', level: 'Proficient', desc: 'Django web development, algorithms, scripting & REST APIs' },
 
-  // ── 5. TOOLS & CLOUD CLUSTER ──
-  { id: 'awsec2', name: 'AWS EC2', tag: 'EC2_DEPLOY', category: 'Tools', color: '#ff9900', level: 'Familiar', desc: 'Linux instance configuration, SSH keys & cloud hosting' },
-  { id: 'gitgithub', name: 'Git & GitHub', tag: 'VERSION_CTRL', category: 'Tools', color: '#f05032', level: 'Proficient', desc: 'Branching, PRs, version control & remote collaboration' },
-  { id: 'postman', name: 'Postman API Tool', tag: 'API_TESTING', category: 'Tools', color: '#ff6c37', level: 'Proficient', desc: 'Endpoint testing, environment variables & documentation' },
-  { id: 'vscode', name: 'VS Code', tag: 'IDE_TOOL', category: 'Tools', color: '#007acc', level: 'Expert', desc: 'Extensions, debugging, terminal workflow & linting' },
-  { id: 'linux', name: 'Linux Basics', tag: 'OS_KERNEL', category: 'Tools', color: '#fcc624', level: 'Intermediate', desc: 'Bash commands, file permissions & SSH workflows' },
-  { id: 'salesforce', name: 'Salesforce Platform', tag: 'CRM_CLOUD', category: 'Tools', color: '#00a1e0', level: 'Familiar', desc: 'Ecosystem overview, CRM objects & AI foundations' }
+  // ── 2. FRAMEWORKS ──
+  { id: 'htmlcss', name: 'HTML & CSS', tag: 'MARKUP_STYLE', category: 'Frameworks', color: '#e34f26', level: 'Expert', desc: 'Semantic Markup, Flexbox, Grid & Responsive Cyber Layouts' },
+  { id: 'mern', name: 'MERN Stack', tag: 'FULL_STACK', category: 'Frameworks', color: '#00ed64', level: 'Proficient', desc: 'Full-stack MongoDB, Express, React & Node with real-time Socket.IO' },
+  { id: 'django', name: 'Django', tag: 'PYTHON_WEB', category: 'Frameworks', color: '#44b78b', level: 'Proficient', desc: 'Python MTV framework, ORM, RESTful APIs & multi-vendor storefronts' },
+  { id: 'tailwind', name: 'Tailwind CSS', tag: 'MODERN_CSS', category: 'Frameworks', color: '#38bdf8', level: 'Proficient', desc: 'Utility-first modern styling & custom cyber themes' },
+  { id: 'react', name: 'React.js', tag: 'UI_FRAMEWORK', category: 'Frameworks', color: '#61dafb', level: 'Proficient', desc: 'Single Page Applications, Hooks, Virtual DOM & State Management' },
+  { id: 'socketio', name: 'Socket.IO', tag: 'REAL_TIME', category: 'Frameworks', color: '#ffffff', level: 'Proficient', desc: 'Bi-directional instant messaging & WebRTC media streaming' },
+
+  // ── 3. TOOLS / PLATFORMS ──
+  { id: 'mysql', name: 'MySQL', tag: 'SQL_DATA', category: 'Tools/Platforms', color: '#00758f', level: 'Proficient', desc: 'Relational database modeling, 8+ interconnected tables, joins & indexing' },
+  { id: 'salesforce', name: 'Salesforce', tag: 'CRM_CLOUD', category: 'Tools/Platforms', color: '#00a1e0', level: 'Familiar', desc: 'Salesforce Certified AI Associate, CRM ecosystem & AI foundations' },
+  { id: 'postgresql', name: 'PostgreSQL', tag: 'RELATIONAL_DB', category: 'Tools/Platforms', color: '#336791', level: 'Proficient', desc: 'Complex relational schemas, dynamic product variants & production queries' },
+  { id: 'docker', name: 'Docker', tag: 'CONTAINER', category: 'Tools/Platforms', color: '#2496ed', level: 'Proficient', desc: 'Containerizing full-stack web applications & Render deployments' },
+  { id: 'git', name: 'Git', tag: 'VERSION_CTRL', category: 'Tools/Platforms', color: '#f05032', level: 'Proficient', desc: 'Branching, PRs, version control & remote GitHub collaboration' },
+  { id: 'awsec2', name: 'AWS EC2', tag: 'CLOUD_INFRA', category: 'Tools/Platforms', color: '#ff9900', level: 'Familiar', desc: 'Linux instance configuration, SSH keys & cloud hosting' },
+
+  // ── 4. SOFT SKILLS ──
+  { id: 'problemsolving', name: 'Problem-Solving', tag: 'ANALYTICS', category: 'Soft Skills', color: '#ff1a1a', level: 'Expert', desc: 'LeetCode Data Navigator, algorithmic badges & security vulnerability patching' },
+  { id: 'teamwork', name: 'Team Work', tag: 'COLLABORATION', category: 'Soft Skills', color: '#38bdf8', level: 'Proficient', desc: 'Hackathon finalist team participation, code reviews & cross-functional work' },
+  { id: 'communication', name: 'Communication', tag: 'INTERPERSONAL', category: 'Soft Skills', color: '#a855f7', level: 'Proficient', desc: 'Technical documentation, REST API specifications & stakeholder alignment' },
+  { id: 'quicklearning', name: 'Quick Learning', tag: 'AGILITY', category: 'Soft Skills', color: '#facc15', level: 'Expert', desc: 'Rapid assimilation of new technology stacks, frameworks & AI concepts' },
+  { id: 'adaptability', name: 'Adaptability', tag: 'RESILIENCE', category: 'Soft Skills', color: '#10b981', level: 'Proficient', desc: 'Seamlessly pivoting across languages, platforms, and runtime environments' }
 ];
 
 // Cyber Background Particle Field

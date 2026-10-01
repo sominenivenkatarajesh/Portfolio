@@ -12,6 +12,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     html: '#e34f26',
     html5: '#e34f26',
     html5css3: '#e34f26',
+    htmlandcss: '#e34f26',
     css: '#1572b6',
     css3: '#1572b6',
     tailwind: '#38bdf8',
@@ -27,6 +28,20 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     pythonscripting: '#3776ab',
     java: '#f89820',
     javabackend: '#f89820',
+    php: '#777bb4',
+    django: '#44b78b',
+    postgresql: '#336791',
+    postgres: '#336791',
+    docker: '#2496ed',
+    mern: '#00ed64',
+    mernstack: '#00ed64',
+    socketio: '#ffffff',
+    youtubeapi: '#ff0000',
+    youtube: '#ff0000',
+    xampp: '#fb7a24',
+    webrtc: '#ff4d4d',
+    zustand: '#f59e0b',
+    phpmailer: '#777bb4',
     jwtsecurity: '#ff1a1a',
     mongodb: '#47a248',
     mysql: '#00758f',
@@ -49,6 +64,11 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     linuxbasics: '#fcc624',
     salesforce: '#00a1e0',
     salesforceplatform: '#00a1e0',
+    problemsolving: '#ff1a1a',
+    teamwork: '#38bdf8',
+    communication: '#a855f7',
+    quicklearning: '#facc15',
+    adaptability: '#10b981',
   };
 
   const iconColor = color || brandColors[normalized] || '#ff1a1a';
@@ -101,6 +121,162 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
         <line x1="6" y1="1" x2="6" y2="4" />
         <line x1="10" y1="1" x2="10" y2="4" />
         <line x1="14" y1="1" x2="14" y2="4" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('phpmailer')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('php')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <ellipse cx="12" cy="12" rx="10" ry="6.5" stroke={iconColor} strokeWidth="1.8" fill="rgba(119,123,180,0.12)" />
+        <path d="M7 10h1.8a1.2 1.2 0 0 1 0 2.4H7v2M7 10v4.4M12 10v4.4M12 12.2h2M14 10v4.4M16.5 10h1.8a1.2 1.2 0 0 1 0 2.4h-1.8v2M16.5 10v4.4" stroke={iconColor} strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('django')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <rect width="20" height="20" x="2" y="2" rx="4" fill="rgba(68,183,139,0.15)" stroke={iconColor} strokeWidth="1.8" />
+        <path d="M8 7v6.5a2.5 2.5 0 0 1-5 0V11h2v2.5a.5.5 0 0 0 1 0V7h2zm5 0h2v10h-2v-1.2a3 3 0 0 1-2.5 1.4c-2 0-3.5-1.5-3.5-3.8s1.5-3.8 3.5-3.8c1 0 1.9.5 2.5 1.3V7zm0 6.4a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 0 0 3.6 0z" fill={iconColor} />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('postgres')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M12 3c-4.5 0-7 2.5-7 6 0 2.5 1.2 4.5 3 5.5V18c0 1.5 1.5 3 4 3s4-1.5 4-3v-3.5c1.8-1 3-3 3-5.5 0-3.5-2.5-6-7-6z" fill="rgba(51,103,145,0.15)" />
+        <path d="M9 10h.01M15 10h.01M10 14h4" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('docker')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M22 13c-.4-.1-1.3-.2-1.9.2-.6.4-1 1.2-1.1 1.3-1.2-.8-2.9-.6-3.8-.1-.4-.6-1.1-1-2-.9-.4-1.8-2-3-4-3-1.6 0-3 1.1-3.6 2.5-.5-.1-1.1-.1-1.6.1C3.1 13.5 2.3 14.5 2 15.7c.9.5 2.4.8 4.2.8 5.6 0 9.8-3.1 11.4-3.5 1.2-.3 2.8.3 3.6.8.6-.3 1-.7.8-.8z" fill={iconColor} opacity="0.3" stroke={iconColor} strokeWidth="1.5" />
+        <rect x="5" y="9" width="2" height="2" fill={iconColor} />
+        <rect x="8" y="9" width="2" height="2" fill={iconColor} />
+        <rect x="11" y="9" width="2" height="2" fill={iconColor} />
+        <rect x="8" y="6" width="2" height="2" fill={iconColor} />
+        <rect x="11" y="6" width="2" height="2" fill={iconColor} />
+        <rect x="14" y="9" width="2" height="2" fill={iconColor} />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('mern')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <polygon points="12 2 2 7 12 12 22 7 12 2" fill="rgba(0,237,100,0.15)" />
+        <polyline points="2 12 12 17 22 12" />
+        <polyline points="2 17 12 22 22 17" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('socket')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <circle cx="12" cy="12" r="9" stroke={iconColor} strokeWidth="1.8" />
+        <path d="M13 3.5L8 13h5l-2 7.5L16 11h-5l2-7.5z" fill={iconColor} />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('youtube')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <rect width="20" height="15" x="2" y="4.5" rx="4" fill="#ff0000" />
+        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('xampp')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <rect x="3" y="3" width="18" height="18" rx="4" fill="rgba(251,122,36,0.15)" />
+        <path d="M8 8l8 8M16 8l-8 8" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('webrtc')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <polygon points="23 7 16 12 23 17 23 7" fill="rgba(255,26,26,0.2)" />
+        <rect x="1" y="5" width="15" height="14" rx="2" />
+        <circle cx="8" cy="12" r="2.5" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('zustand')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <circle cx="12" cy="12" r="8" fill="rgba(245,158,11,0.15)" />
+        <circle cx="9" cy="10" r="1" fill={iconColor} />
+        <circle cx="15" cy="10" r="1" fill={iconColor} />
+        <path d="M10 14c.8.6 1.8.8 2 .8s1.2-.2 2-.8" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('problem') || normalized.includes('solving')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="6" />
+        <circle cx="12" cy="12" r="2" fill={iconColor} />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('team') || normalized.includes('work')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('communication')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="rgba(168,85,247,0.15)" />
+        <path d="M8 9h8M8 13h5" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('quick') || normalized.includes('learning')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z" fill="rgba(250,204,21,0.15)" />
+      </svg>
+    );
+  }
+
+  if (normalized.includes('adaptability')) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
+        <polyline points="23 4 23 10 17 10" />
+        <polyline points="1 20 1 14 7 14" />
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
       </svg>
     );
   }

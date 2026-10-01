@@ -6,10 +6,31 @@ import {
   ServerIcon,
   DatabaseIcon,
   TerminalIcon,
-  CpuIcon
+  CpuIcon,
+  SparklesIcon
 } from '../components/Icons';
 
 const categoryMeta = {
+  Languages: {
+    icon: <TerminalIcon size={18} color="var(--accent)" />,
+    tag: "SYNTAX & FOUNDATIONS",
+    desc: "Core programming languages, object-oriented software engineering principles, and backend logic."
+  },
+  Frameworks: {
+    icon: <CodeIcon size={18} color="var(--accent)" />,
+    tag: "WEB & UI ECOSYSTEMS",
+    desc: "Modern reactive user interfaces, component architectures, Django, MERN stack, and styling systems."
+  },
+  "Tools/Platforms": {
+    icon: <CpuIcon size={18} color="var(--accent)" />,
+    tag: "DATABASES & DEVOPS PLATFORMS",
+    desc: "Relational database engines, containerization with Docker, cloud ecosystems, and version control."
+  },
+  "Soft Skills": {
+    icon: <SparklesIcon size={18} color="var(--accent)" />,
+    tag: "COLLABORATION & MINDSET",
+    desc: "Analytical problem-solving, rapid adaptability, teamwork in hackathons, and high-impact communication."
+  },
   Frontend: {
     icon: <CodeIcon size={18} color="var(--accent)" />,
     tag: "CLIENT-SIDE & UI SYSTEMS",
@@ -24,11 +45,6 @@ const categoryMeta = {
     icon: <DatabaseIcon size={18} color="var(--accent)" />,
     tag: "DATA STORES & MODELING",
     desc: "NoSQL and relational databases, structured schema design, and CRUD queries."
-  },
-  Languages: {
-    icon: <TerminalIcon size={18} color="var(--accent)" />,
-    tag: "SYNTAX & FOUNDATIONS",
-    desc: "Core programming languages, object-oriented software engineering principles, and algorithms."
   },
   Tools: {
     icon: <CpuIcon size={18} color="var(--accent)" />,
@@ -76,7 +92,15 @@ const Skills = ({ data }) => {
     return rawSkills.reduce((acc, cat) => acc + (cat.items?.length || 0), 0);
   }, [rawSkills]);
 
-  const categoriesList = ['All', 'Frontend', 'Backend', 'Database', 'Languages', 'Tools'];
+  const categoriesList = useMemo(() => {
+    const list = ['All'];
+    rawSkills.forEach(cat => {
+      if (cat.category && !list.includes(cat.category)) {
+        list.push(cat.category);
+      }
+    });
+    return list;
+  }, [rawSkills]);
 
   return (
     <div className="skills-page-wrapper">

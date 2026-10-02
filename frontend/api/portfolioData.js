@@ -89,7 +89,7 @@ export const portfolioData = {
       ],
       tech: ["MERN Stack", "Socket.IO", "YouTube API", "JavaScript", "HTML5", "CSS3"],
       github: "https://github.com/sominenivenkatarajesh/chatapp",
-      live: "https://chatapp-kzdvart5r-sominenivenkatarajeshs-projects.vercel.app/login",
+      live: "https://chatapp-kohl-six.vercel.app/",
       date: "Apr’ 26 – Jun’ 26"
     },
     {

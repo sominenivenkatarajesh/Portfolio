@@ -1,6 +1,6 @@
 const portfolioData = {
   name: "Somineni Venkata Rajesh",
-  badge: "4TH YEAR B.TECH CSE — FULL-STACK & SOFTWARE DEVELOPER",
+  badge: "4TH YEAR B.TECH CSE • FULL-STACK & SOFTWARE DEVELOPER",
   title: "Full-Stack Developer & Software Engineer",
   tagline: "I engineer high-performance web applications and resilient systems with MERN Stack, Django, PHP, and Python. Final-year CSE student at LPU focused on building scalable, secure, and production-ready software.",
   valueProposition: "Building responsive, modern full-stack web applications and robust software systems with a strong foundation in JavaScript, Java, PHP, and Python.",
@@ -14,7 +14,7 @@ const portfolioData = {
       { label: "Target Role", value: "Full-Stack Web / Software Engineer" },
       { label: "Core Stack", value: "MERN Stack, Django, PHP, Python" },
       { label: "Databases & Tools", value: "MySQL, PostgreSQL, Docker, Git" },
-      { label: "Availability", value: "Available for Entry Roles & Internships" }
+      { label: "Availability", value: "Available for Software Dev Roles" }
     ],
     motto: "CLEAN_CODE // ROBUST_SECURITY // FULL_STACK_DEV"
   },
@@ -127,112 +127,9 @@ const portfolioData = {
       github: "https://github.com/sominenivenkatarajesh/Employee-Management-System",
       live: "https://employeesmanagementsystem.infinityfreeapp.com/index.php",
       date: "Jan’ 26 – Feb’ 26"
-    },
-    {
-      id: 4,
-      title: "AWS EC2 Cloud Hosted Web Service",
-      subtitle: "Cloud Deployment & Linux Management",
-      category: "CLOUD / AWS",
-      featured: false,
-      description: "Configured and deployed a Node.js web server on an Amazon EC2 Linux instance with security groups, reverse proxy, and continuous uptime.",
-      impact: "Hands-on implementation of cloud hosting, SSH server management, and web server configuration.",
-      highlights: [
-        "Provisioned Ubuntu Linux EC2 instance with custom VPC security group rules & SSH access",
-        "Configured NGINX reverse proxy and PM2 process management for high availability",
-        "Established Git deployment workflow for continuous zero-downtime server updates"
-      ],
-      tech: ["AWS EC2", "Node.js", "Linux", "Git"],
-      github: "https://github.com/sominenivenkatarajesh",
-      live: null,
-      date: "2024"
-    },
-    {
-      id: 5,
-      title: "Java Object-Oriented Banking App",
-      subtitle: "Core Java Application & Data Architecture",
-      category: "JAVA / OOP",
-      featured: false,
-      description: "A console-based object-oriented Java banking system implementing account management, transactional ledgers, exception handling, and file I/O.",
-      impact: "Demonstrated deep understanding of core OOP principles, encapsulation, inheritance, and clean code structuring in Java.",
-      highlights: [
-        "Implemented robust OOP architecture with encapsulation, inheritance, and polymorphism",
-        "Engineered transactional ledger processing with custom Java exception handling",
-        "Integrated file I/O persistence for secure account records across user sessions"
-      ],
-      tech: ["Java", "OOP", "File I/O"],
-      github: "https://github.com/sominenivenkatarajesh",
-      live: null,
-      date: "2023"
     }
   ],
-  internships: [
-    {
-      id: 1,
-      title: "Full-Stack Web Development Training",
-      subtitle: "SFJ Technologies • Hybrid",
-      role: "Full-Stack Web Development Trainee",
-      company: "SFJ Technologies",
-      category: "FULL-STACK / MERN",
-      featured: true,
-      description: "Completed comprehensive training on building full-stack web applications with React.js, Node.js, Express.js, and MongoDB. Created RESTful APIs, connected databases, and built responsive frontend user interfaces.",
-      impact: "Developed hands-on full-stack applications with authenticated REST APIs, CRUD database models, and responsive React UIs.",
-      highlights: [
-        "Constructed modular RESTful API endpoints with Express.js, MongoDB Atlas, and JWT authentication",
-        "Built responsive single-page web applications utilizing React hooks, reusable components, and Tailwind CSS",
-        "Conducted API testing and validation workflows with Postman collections and Git version control"
-      ],
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Postman", "Git"],
-      certificate: "https://www.nasscom.in",
-      period: "Jun 2024 – Aug 2024",
-      date: "2024",
-      location: "Hybrid",
-      status: "CERTIFIED"
-    },
-    {
-      id: 2,
-      title: "Cloud & Linux Infrastructure Training",
-      subtitle: "EduSkills Academy • Remote",
-      role: "Cloud & Programming Trainee",
-      company: "EduSkills Academy",
-      category: "CLOUD / DEVOPS",
-      featured: false,
-      description: "Underwent structured practical training on AWS cloud basics (EC2 instances), Linux operating system commands, and backend scripting using Python.",
-      impact: "Provisioned and configured cloud compute instances, mastered Bash command line, and automated system tasks with Python.",
-      highlights: [
-        "Provisioned and managed AWS EC2 virtual machines, security groups, and key-pair SSH authentication",
-        "Wrote automated Python utility scripts to parse server logs and execute automated cron routines",
-        "Mastered core Linux system administration, file permissions, directory navigation, and package management"
-      ],
-      tech: ["AWS EC2", "Python", "Linux", "Git"],
-      certificate: "https://education.oracle.com",
-      period: "Jan 2024 – Apr 2024",
-      date: "2024",
-      location: "Remote",
-      status: "CERTIFIED"
-    },
-    {
-      id: 3,
-      title: "Web Development Training Intern",
-      subtitle: "TechSolutions Labs • India",
-      role: "Web Development Training Intern",
-      company: "TechSolutions Labs",
-      category: "FRONTEND / WEB",
-      featured: false,
-      description: "Learned hands-on frontend web development fundamentals, developing interactive UI components with JavaScript, HTML5, CSS3, and connecting external REST APIs.",
-      impact: "Engineered responsive client interfaces and integrated third-party RESTful APIs for real-time web experiences.",
-      highlights: [
-        "Built dynamic UI components utilizing vanilla JavaScript (ES6+), DOM manipulation, and CSS Grid/Flexbox",
-        "Integrated asynchronous fetch requests to consume third-party JSON REST APIs seamlessly",
-        "Collaborated using Git version control and participated in code reviews and responsive design testing"
-      ],
-      tech: ["JavaScript", "HTML5", "CSS3", "Git"],
-      certificate: "https://www.linkedin.com",
-      period: "Jun 2023 – Nov 2023",
-      date: "2023",
-      location: "India",
-      status: "CERTIFIED"
-    }
-  ],
+  internships: [],
   certifications: [
     {
       id: 1,
@@ -332,7 +229,7 @@ const portfolioData = {
     linkedin: "https://www.linkedin.com/in/somineni-venkat-rajesh",
     whatsapp: "https://wa.me/916302759116",
     location: "India",
-    availability: "Actively seeking entry-level software engineer roles, graduate trainee positions & internships",
+    availability: "Actively seeking entry-level software engineer & full-stack developer roles",
     phone: "+91 6302759116"
   }
 };

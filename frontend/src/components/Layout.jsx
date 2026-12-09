@@ -22,7 +22,7 @@ const Layout = ({ children, contact }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isSpecialPage = location.pathname === '/skills' || location.pathname === '/projects' || location.pathname === '/internships' || location.pathname === '/certifications';
+  const isSpecialPage = location.pathname === '/skills' || location.pathname === '/projects' || location.pathname === '/certifications';
 
   const handleHireMeClick = (e) => {
     e.preventDefault();
@@ -61,7 +61,6 @@ const Layout = ({ children, contact }) => {
     { label: 'About', href: isSpecialPage ? '/#about' : '#about' },
     { label: 'Skills', href: '/skills', isRoute: true },
     { label: 'Projects', href: '/projects', isRoute: true },
-    { label: 'Internships', href: '/internships', isRoute: true },
     { label: 'Certifications', href: '/certifications', isRoute: true },
     { label: 'Achievements', href: isSpecialPage ? '/#achievements' : '#achievements' },
     { label: 'Education', href: isSpecialPage ? '/#education' : '#education' },
@@ -89,7 +88,10 @@ const Layout = ({ children, contact }) => {
                   ←
                 </span>
               )}
-              <span className="logo-bracket">[</span>SVR<span className="logo-bracket">]</span>
+              <span className="logo-bracket">[</span>
+              <span>SVR</span>
+              <span className="logo-cyan-dot" aria-hidden="true" />
+              <span className="logo-bracket">]</span>
             </Link>
 
             {/* Desktop Navigation Links */}
@@ -188,11 +190,14 @@ const Layout = ({ children, contact }) => {
               onClick={handleLogoClick}
               title="Return to Top"
             >
-              <span className="logo-bracket">[</span>SVR<span className="logo-bracket">]</span>
+              <span className="logo-bracket">[</span>
+              <span>SVR</span>
+              <span className="logo-cyan-dot" aria-hidden="true" />
+              <span className="logo-bracket">]</span>
             </div>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.84rem', fontFamily: 'var(--font-mono)' }}>
-              Engineered with High Resilience · Cyberpunk Portfolio · {new Date().getFullYear()} Somineni Venkata Rajesh
+              Engineered with High Resilience · Glassmorphism Bento Portfolio · {new Date().getFullYear()} Somineni Venkata Rajesh
             </p>
 
             <div className="footer-socials">

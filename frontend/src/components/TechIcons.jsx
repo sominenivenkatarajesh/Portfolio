@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Crisp, perfectly normalized SVGs with exact 24x24 viewBox and consistent visual sizing
+// Crisp, normalized SVGs with 24x24 viewBox and electric cyan/indigo/brand colors
 export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   const normalized = name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -13,65 +13,66 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     html5: '#e34f26',
     html5css3: '#e34f26',
     htmlandcss: '#e34f26',
-    css: '#1572b6',
-    css3: '#1572b6',
+    htmlcss: '#e34f26',
+    css: '#38bdf8',
+    css3: '#38bdf8',
     tailwind: '#38bdf8',
     tailwindcss: '#38bdf8',
-    framermotion: '#ff0055',
-    responsiveuidesign: '#ff1a1a',
+    framermotion: '#a855f7',
+    responsiveuidesign: '#22d3ee',
     node: '#68a063',
     nodejs: '#68a063',
-    express: '#ffffff',
-    expressjs: '#ffffff',
-    restfulapis: '#ff4d4d',
+    express: '#e2e8f0',
+    expressjs: '#e2e8f0',
+    restfulapis: '#22d3ee',
     python: '#3776ab',
     pythonscripting: '#3776ab',
     java: '#f89820',
     javabackend: '#f89820',
-    php: '#777bb4',
+    php: '#818cf8',
     django: '#44b78b',
-    postgresql: '#336791',
-    postgres: '#336791',
+    postgresql: '#60a5fa',
+    postgres: '#60a5fa',
     docker: '#2496ed',
-    mern: '#00ed64',
-    mernstack: '#00ed64',
-    socketio: '#ffffff',
-    youtubeapi: '#ff0000',
-    youtube: '#ff0000',
+    mern: '#10b981',
+    mernstack: '#10b981',
+    socketio: '#e2e8f0',
+    youtubeapi: '#ef4444',
+    youtube: '#ef4444',
     xampp: '#fb7a24',
-    webrtc: '#ff4d4d',
+    webrtc: '#22d3ee',
     zustand: '#f59e0b',
-    phpmailer: '#777bb4',
-    jwtsecurity: '#ff1a1a',
+    phpmailer: '#818cf8',
+    jwtsecurity: '#22d3ee',
     mongodb: '#47a248',
-    mysql: '#00758f',
-    databaseschemadesign: '#ff9900',
+    mysql: '#38bdf8',
+    databaseschemadesign: '#38bdf8',
     crudoperations: '#61dafb',
-    sqlqueries: '#00758f',
-    sql: '#00758f',
-    c: '#00599c',
-    cbasics: '#00599c',
-    cpp: '#00599c',
-    awsec2: '#ff9900',
-    aws: '#ff9900',
+    sqlqueries: '#38bdf8',
+    sql: '#38bdf8',
+    c: '#38bdf8',
+    cbasics: '#38bdf8',
+    cpp: '#38bdf8',
+    awsec2: '#f59e0b',
+    aws: '#f59e0b',
     git: '#f05032',
     gitgithub: '#f05032',
-    github: '#ffffff',
+    github: '#e2e8f0',
     postman: '#ff6c37',
     postmanapitool: '#ff6c37',
-    vscode: '#007acc',
+    vscode: '#38bdf8',
     linux: '#fcc624',
     linuxbasics: '#fcc624',
     salesforce: '#00a1e0',
     salesforceplatform: '#00a1e0',
-    problemsolving: '#ff1a1a',
-    teamwork: '#38bdf8',
+    problemsolving: '#22d3ee',
+    teamwork: '#60a5fa',
     communication: '#a855f7',
     quicklearning: '#facc15',
     adaptability: '#10b981',
   };
 
-  const iconColor = color || brandColors[normalized] || '#ff1a1a';
+  const iconColor = color || brandColors[normalized] || '#22d3ee';
 
   if (normalized.includes('react')) {
     return (
@@ -99,7 +100,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
         <path d="M4 6h16M4 12h16M4 18h16" />
-        <path d="M8 6l8 12M16 6L8 18" stroke="#ff1a1a" />
+        <path d="M8 6l8 12M16 6L8 18" stroke="#22d3ee" />
       </svg>
     );
   }
@@ -108,7 +109,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
         <path d="M11.9 2C8.6 2 8.8 3.4 8.8 3.4L8.8 5h3.3v.5H5.4S2 5.1 2 8.4s3 3.3 3 3.3h1.8v-2.5c0-1.4 1.2-2.5 2.6-2.5h5.3V4.6S14.9 2 11.9 2zm-1.6 1.6a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z" fill={iconColor} />
-        <path d="M12.1 22c3.3 0 3.1-1.4 3.1-1.4l0-1.6h-3.3v-.5h6.7s3.4.4 3.4-2.9-3-3.3-3-3.3h-1.8v2.5c0 1.4-1.2 2.5-2.6 2.5H9.3v2.1s-.2 2.6 2.8 2.6zm1.6-1.6a.7.7 0 1 1 0 1.4.7.7 0 0 1 0 1.4z" fill="#ffd438" />
+        <path d="M12.1 22c3.3 0 3.1-1.4 3.1-1.4l0-1.6h-3.3v-.5h6.7s3.4.4 3.4-2.9-3-3.3-3-3.3h-1.8v2.5c0 1.4-1.2 2.5-2.6 2.5H9.3v2.1s-.2 2.6 2.8 2.6zm1.6-1.6a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z" fill="#ffd438" />
       </svg>
     );
   }
@@ -137,7 +138,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('php')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <ellipse cx="12" cy="12" rx="10" ry="6.5" stroke={iconColor} strokeWidth="1.8" fill="rgba(119,123,180,0.12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="6.5" stroke={iconColor} strokeWidth="1.8" fill="rgba(129,140,248,0.14)" />
         <path d="M7 10h1.8a1.2 1.2 0 0 1 0 2.4H7v2M7 10v4.4M12 10v4.4M12 12.2h2M14 10v4.4M16.5 10h1.8a1.2 1.2 0 0 1 0 2.4h-1.8v2M16.5 10v4.4" stroke={iconColor} strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     );
@@ -155,7 +156,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('postgres')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <path d="M12 3c-4.5 0-7 2.5-7 6 0 2.5 1.2 4.5 3 5.5V18c0 1.5 1.5 3 4 3s4-1.5 4-3v-3.5c1.8-1 3-3 3-5.5 0-3.5-2.5-6-7-6z" fill="rgba(51,103,145,0.15)" />
+        <path d="M12 3c-4.5 0-7 2.5-7 6 0 2.5 1.2 4.5 3 5.5V18c0 1.5 1.5 3 4 3s4-1.5 4-3v-3.5c1.8-1 3-3 3-5.5 0-3.5-2.5-6-7-6z" fill="rgba(96,165,250,0.15)" />
         <path d="M9 10h.01M15 10h.01M10 14h4" />
       </svg>
     );
@@ -178,7 +179,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('mern')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <polygon points="12 2 2 7 12 12 22 7 12 2" fill="rgba(0,237,100,0.15)" />
+        <polygon points="12 2 2 7 12 12 22 7 12 2" fill="rgba(16,185,129,0.16)" />
         <polyline points="2 12 12 17 22 12" />
         <polyline points="2 17 12 22 22 17" />
       </svg>
@@ -197,7 +198,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('youtube')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <rect width="20" height="15" x="2" y="4.5" rx="4" fill="#ff0000" />
+        <rect width="20" height="15" x="2" y="4.5" rx="4" fill="#ef4444" />
         <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="#ffffff" />
       </svg>
     );
@@ -215,7 +216,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('webrtc')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <polygon points="23 7 16 12 23 17 23 7" fill="rgba(255,26,26,0.2)" />
+        <polygon points="23 7 16 12 23 17 23 7" fill="rgba(34,211,238,0.2)" />
         <rect x="1" y="5" width="15" height="14" rx="2" />
         <circle cx="8" cy="12" r="2.5" />
       </svg>
@@ -257,7 +258,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('communication')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="rgba(168,85,247,0.15)" />
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="rgba(168,85,247,0.16)" />
         <path d="M8 9h8M8 13h5" />
       </svg>
     );
@@ -321,7 +322,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-        <path d="M8 15l4 4 8-8" stroke="#ff1a1a" strokeWidth="1.5" />
+        <path d="M8 15l4 4 8-8" stroke="#22d3ee" strokeWidth="1.5" />
       </svg>
     );
   }
@@ -377,7 +378,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
   if (normalized.includes('html') || normalized.includes('css')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polygon points="12 2 2 7 12 12 22 7 12 2" fill="rgba(227,79,38,0.16)" />
         <polyline points="2 17 12 22 22 17" />
         <polyline points="2 12 12 17 22 12" />
       </svg>
@@ -398,7 +399,7 @@ export const TechIcon = ({ name = '', size = 20, className = '', color }) => {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{ display: 'block', flexShrink: 0 }}>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" stroke="#ff1a1a" />
+        <path d="m9 12 2 2 4-4" stroke="#22d3ee" />
       </svg>
     );
   }

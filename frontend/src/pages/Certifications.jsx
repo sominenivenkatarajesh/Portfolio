@@ -118,7 +118,7 @@ const Certifications = ({ data }) => {
               style={{
                 maxWidth: '620px',
                 border: '1px solid var(--border-red)',
-                boxShadow: '0 0 35px rgba(255, 26, 26, 0.25)'
+                boxShadow: '0 0 35px rgba(34, 211, 238, 0.25)'
               }}
               initial={{ opacity: 0, scale: 0.88, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -130,7 +130,7 @@ const Certifications = ({ data }) => {
               <div className="project-modal-header" style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border)' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-                    <span className="project-cat-badge" style={{ margin: 0, background: 'rgba(255, 26, 26, 0.15)', color: 'var(--accent)', border: '1px solid var(--border-red)' }}>
+                    <span className="project-cat-badge" style={{ margin: 0, background: 'rgba(34, 211, 238, 0.15)', color: 'var(--accent)', border: '1px solid var(--border-red)' }}>
                       VERIFIED CREDENTIAL
                     </span>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)', fontWeight: 600 }}>

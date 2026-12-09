@@ -13,7 +13,6 @@ import {
   TerminalIcon,
   AwardIcon,
   GraduationIcon,
-  BriefcaseIcon,
   GithubIcon,
   LinkedinIcon,
   MailIcon,
@@ -59,7 +58,6 @@ const Home = ({ data }) => {
     about,
     skills,
     projects,
-    internships,
     certifications,
     achievements,
     education,
@@ -70,18 +68,18 @@ const Home = ({ data }) => {
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
   const [isRotatorPaused, setIsRotatorPaused] = useState(false);
   const [activeModalProject, setActiveModalProject] = useState(null);
-  const [activeModalInternship, setActiveModalInternship] = useState(null);
 
-  const totalProjects = projects ? projects.length : 0;
+  const projectCards = projects || [];
+  const totalProjects = projectCards.length;
 
   // Auto-rotate effect (2 seconds)
   useEffect(() => {
-    if (isRotatorPaused || activeModalProject || activeModalInternship || totalProjects <= 1) return;
+    if (isRotatorPaused || activeModalProject || totalProjects <= 1) return;
     const interval = setInterval(() => {
       setActiveProjectIdx((prev) => (prev + 1) % totalProjects);
     }, 2000);
     return () => clearInterval(interval);
-  }, [isRotatorPaused, activeModalProject, activeModalInternship, totalProjects]);
+  }, [isRotatorPaused, activeModalProject, totalProjects]);
 
   const prevProject = () => {
     if (totalProjects <= 1) return;
@@ -122,7 +120,6 @@ const Home = ({ data }) => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setActiveModalProject(null);
-        setActiveModalInternship(null);
         setActiveModalCert(null);
       }
     };
@@ -308,7 +305,7 @@ const Home = ({ data }) => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <Suspense fallback={<div className="skills-3d-loading">Engaging 3D Systems...</div>}>
-              <Skills3DScene />
+              <Skills3DScene skills={skills} />
             </Suspense>
           </motion.div>
 
@@ -360,8 +357,8 @@ const Home = ({ data }) => {
             onMouseLeave={() => setIsRotatorPaused(false)}
           >
             <div className="projects-rotator-stage">
-              {projects && projects.map((project, idx) => {
-                const total = projects.length;
+              {projectCards.map((project, idx) => {
+                const total = projectCards.length;
                 let offset = (idx - activeProjectIdx + total) % total;
                 let positionClass = 'hidden-card';
                 if (offset === 0) positionClass = 'active';
@@ -460,7 +457,7 @@ const Home = ({ data }) => {
                 </button>
 
                 <div className="rotator-dots-list">
-                  {projects && projects.map((_, i) => (
+                  {projectCards.map((_, i) => (
                     <button
                       key={i}
                       type="button"
@@ -625,239 +622,6 @@ const Home = ({ data }) => {
                     </a>
                   )}
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      <div className="section-divider" />
-
-      {/* ── 5. INTERNSHIPS & TRAINING SECTION ───────────────────────────── */}
-      <section id="internships" className="section">
-        <div className="container">
-          <motion.div className="section-header" {...sectionAnimation}>
-            <h2>Training & Internships</h2>
-            <p className="section-desc">
-              Structured hands-on industry training in full-stack web development, AWS cloud basics, and software programming.
-            </p>
-          </motion.div>
-
-          <div className="projects-grid">
-            {internships && internships.map((entry, idx) => {
-              const hasCert = entry.certificate || entry.live;
-              const certUrl = entry.certificate || entry.live;
-
-              return (
-                <motion.div
-                  key={entry.id || idx}
-                  className="project-card"
-                  {...cardAnimation(idx)}
-                  style={{ cursor: 'pointer' }}
-                  onClick={() => setActiveModalInternship(entry)}
-                >
-                  <div>
-                    {/* Top Row: Date & Status Indicator */}
-                    <div className="rotating-card-meta">
-                      <span className="project-date-badge">🗓 {entry.period || entry.date}</span>
-                      <span className="project-live-indicator">
-                        <span className="live-pulse-dot" /> {entry.status || "COMPLETED"}
-                      </span>
-                    </div>
-
-                    {/* Category Badge */}
-                    {entry.category && (
-                      <span className="project-cat-badge" style={{ marginBottom: '8px' }}>
-                        {entry.category}
-                      </span>
-                    )}
-
-                    {/* Title & Role */}
-                    <h3 className="project-card-title">{entry.title || entry.role}</h3>
-
-                    {/* Subtitle: Company & Location */}
-                    <div className="project-card-sub" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
-                      <BriefcaseIcon size={13} color="var(--accent)" />
-                      <span>{entry.company}</span>
-                      {entry.location && <span>• {entry.location}</span>}
-                    </div>
-
-                    {/* Technology Used (Name + Icon) */}
-                    <div className="project-tech-tags" style={{ marginTop: '10px', marginBottom: '12px', gap: '6px' }}>
-                      {entry.tech?.map((t, i) => (
-                        <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <TechIcon name={t} size={14} />
-                          <span>{t}</span>
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Hint to Click for Full Details */}
-                    <div className="rotating-card-hint">
-                      <span>⚡ Click card to open full details & key learnings</span>
-                    </div>
-                  </div>
-
-                  {/* Action Link: Certificate Only */}
-                  {hasCert && certUrl !== "#" && (
-                    <div className="project-card-actions" onClick={(e) => e.stopPropagation()}>
-                      <a
-                        href={certUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-icon-btn primary"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', width: 'auto', padding: '0 14px', fontSize: '0.78rem', fontFamily: 'var(--font-mono)' }}
-                        title="View Certificate / Credential"
-                        aria-label="View Certificate"
-                      >
-                        <AwardIcon size={16} />
-                        <span>View Certificate</span>
-                      </a>
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* "View More" CTA Redirect Button to /internships */}
-          <div style={{ marginTop: '36px', display: 'flex', justifyContent: 'center' }}>
-            <Link
-              to="/internships"
-              className="btn-primary"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '14px 32px',
-                fontSize: '0.94rem',
-                fontWeight: 600,
-                letterSpacing: '0.04em'
-              }}
-            >
-              <SparklesIcon size={16} />
-              <span>Explore All Training & Internships</span>
-              <ExternalLinkIcon size={15} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Full Training & Internship Detail Modal */}
-      <AnimatePresence>
-        {activeModalInternship && (
-          <div className="project-modal-backdrop" onClick={() => setActiveModalInternship(null)}>
-            <motion.div
-              className="project-modal-content"
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 20 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Modal Header */}
-              <div className="project-modal-header">
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <span className="project-cat-badge" style={{ margin: 0 }}>
-                      {activeModalInternship.category || "TRAINING"}
-                    </span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--accent)' }}>
-                      🗓 {activeModalInternship.period || activeModalInternship.date}
-                    </span>
-                  </div>
-                  <h2 className="project-modal-title">{activeModalInternship.title || activeModalInternship.role}</h2>
-                  <div className="project-card-sub" style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <BriefcaseIcon size={14} color="var(--accent)" />
-                    <span>{activeModalInternship.company}</span>
-                    {activeModalInternship.location && <span>• {activeModalInternship.location}</span>}
-                  </div>
-                </div>
-
-                <button
-                  className="project-modal-close"
-                  onClick={() => setActiveModalInternship(null)}
-                  aria-label="Close modal"
-                >
-                  ✕
-                </button>
-              </div>
-
-              {/* Modal Body */}
-              <div className="project-modal-body">
-                {activeModalInternship.impact && (
-                  <div className="project-modal-impact">
-                    <span style={{ color: 'var(--accent-bright)', fontWeight: 700 }}>⚡ KEY IMPACT & HIGHLIGHTS:</span>
-                    <p style={{ marginTop: '4px', color: 'var(--text-pure)' }}>{activeModalInternship.impact}</p>
-                  </div>
-                )}
-
-                {/* Key Bullet Points */}
-                {activeModalInternship.highlights && activeModalInternship.highlights.length > 0 && (
-                  <div style={{ marginBottom: '16px' }}>
-                    <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
-                      KEY LEARNINGS & RESPONSIBILITIES
-                    </h4>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      {activeModalInternship.highlights.map((point, i) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                          <span style={{ color: 'var(--accent-bright)', marginTop: '2px', flexShrink: 0 }}>⚡</span>
-                          <span>{point}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div style={{ marginBottom: '16px' }}>
-                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
-                    TRAINING & INTERNSHIP OVERVIEW
-                  </h4>
-                  <p style={{ color: 'var(--text-secondary)', lineHeight: '1.7', fontSize: '0.96rem' }}>
-                    {activeModalInternship.description}
-                  </p>
-                </div>
-
-                <div style={{ marginBottom: '20px' }}>
-                  <h4 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
-                    TECHNOLOGY & TOOLS STACK
-                  </h4>
-                  <div className="project-tech-tags" style={{ gap: '8px' }}>
-                    {activeModalInternship.tech?.map((t, i) => (
-                      <span key={i} className="tech-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 12px', fontSize: '0.82rem' }}>
-                        <TechIcon name={t} size={16} />
-                        <span>{t}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Modal Action Button: Certificate Only */}
-                {(activeModalInternship.certificate || activeModalInternship.live) && (
-                  <div style={{ display: 'flex', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-                    <a
-                      href={activeModalInternship.certificate || activeModalInternship.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '11px 22px',
-                        fontSize: '0.9rem',
-                        fontWeight: 600,
-                        textDecoration: 'none'
-                      }}
-                      title="View Certificate / Credential"
-                      aria-label="View Certificate"
-                    >
-                      <AwardIcon size={18} />
-                      <span>View Verified Certificate / Credential</span>
-                      <ExternalLinkIcon size={14} />
-                    </a>
-                  </div>
-                )}
               </div>
             </motion.div>
           </div>
@@ -1219,7 +983,7 @@ const Home = ({ data }) => {
           <motion.div className="section-header" {...sectionAnimation}>
             <h2>Connect With Me</h2>
             <p className="section-desc">
-              Actively seeking entry-level software engineer roles, graduate trainee positions, and full-stack internships. Let's connect.
+              Actively seeking entry-level software engineer and full-stack developer roles. Let's connect.
             </p>
           </motion.div>
 
